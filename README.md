@@ -63,6 +63,7 @@
 | 1.6 | 2026-11-12 | Guerrero Tomas Nelson Fabrizio | Evidencias de la versión 1.2.0: pipeline con el análisis estático, resultado de CodeQL y primer incidente real del monitoreo. |
 | 1.7 | 2026-12-02 | Guerrero Tomas Nelson Fabrizio | Trabajo Final: Student Outcome (TB2 de Guerrero Tomas), 8.3.3 con el sprint 3 y las evidencias To-Be de los cuatro productos, 8.3.4.1 diseño de entrevistas To-Be, Matriz de Evaluación Ética y de Impacto y conclusiones del Trabajo Final; evento `landing_viewed` en 8.2.2 y 8.2.8. |
 | 1.8 | 2026-12-03 | Cuba Pareja Joaquin | Student Outcome: subsección de Cuba Pareja y sus acciones del AV1, TB1, AV2 y TB2 en el cuadro; AV1 y AV2 de Guerrero Tomas; foto en 1.1.2. |
+| 1.9 | 2026-12-03 | Cuba Pareja Joaquin | Entrevistas de validación: registro de las seis sesiones y evaluación heurística en 6.3.2 y 6.3.3; registro de las entrevistas To-Be en 8.3.4.2. |
 
 <div style="page-break-after: always;"></div>
 
@@ -961,7 +962,6 @@ composición del hogar, ocupación, y cantidad y especie de sus mascotas.
 
 **URL:** [Link de Entrevistas](https://upcedupe-my.sharepoint.com/:f:/g/personal/u202114701_upc_edu_pe/IgCpUCBa26nOQJjyG6R79yXLAUD05YPdm1K8yQrOTXoUvHc?e=w1cUXf)
 
-
 #### Segmento objetivo #1: Clínica Veterinaria
 
 ---
@@ -1008,7 +1008,6 @@ composición del hogar, ocupación, y cantidad y especie de sus mascotas.
 - **Duración:** 7:02
 
 **Resumen:** Stephano es un estudiante universitario que tiene un perro de un año y medio llamado Kido. Suele llevarlo al veterinario aproximadamente dos veces al año para revisiones generales o urgencias. Guarda las cartillas físicas en un mueble de su casa, aunque admite que en alguna ocasión se le han perdido u olvidado. Su papá es quien tiene mayor conocimiento sobre las vacunas necesarias. Tras las consultas, recibe los reportes médicos en PDF vía WhatsApp, los cuales comparte con su grupo familiar. Le preocupan las enfermedades graves o que podrían ser prevenibles. Al evaluar una veterinaria, valora primordialmente el buen trato hacia su mascota, el orden, la precisión en los tratamientos y consideraría un enorme valor agregado que le permitieran tener acceso directo para visualizar el historial clínico de su perrito. Usa aplicaciones a diario como correo, apps bancarias (Yape), YouTube y Google Calendar.
-
 
 ---
 
@@ -2282,7 +2281,7 @@ Objetivo: tener los cuatro productos funcionando contra la base de datos real.
 _Pendiente de completar: captura y URL público del tablero del sprint._
 
 | User Story Id | User Story Title | Task Id | Task Title | Description | Estimation (Hours) | Assigned To | Status |
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 | US01 | Presentación de la propuesta de valor | T01 | Maquetar la landing page | Secciones de la landing según el mock-up y las Style Guidelines. | 4 | Nelson Guerrero | Done |
 | US02 | Información dirigida a clínicas | T02 | Sección de clínicas e i18n | Beneficios para clínicas y textos en español e inglés. | 3 | Nelson Guerrero | Done |
 | US03 | Acceso a la aplicación web | T03 | Botón de acceso | Enlace de la landing a la aplicación web. | 1 | Nelson Guerrero | Done |
@@ -2367,7 +2366,7 @@ Objetivo: reglas de negocio más estrictas, gestión de contraseñas y despliegu
 _Pendiente de completar: captura y URL público del tablero del sprint._
 
 | User Story Id | User Story Title | Task Id | Task Title | Description | Estimation (Hours) | Assigned To | Status |
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 | US06 | Registro de cliente | T01 | Teléfono peruano | Solo celulares y fijos del Perú, guardados en formato E.164. | 2 | Nelson Guerrero | Done |
 | US06 | Registro de cliente | T02 | Documento único | DNI o carné de extranjería, único por clínica. | 4 | Nelson Guerrero | Done |
 | US07 | Registro de mascota | T03 | Fecha de nacimiento plausible | Edad máxima por especie. | 1 | Nelson Guerrero | Done |
@@ -2952,16 +2951,74 @@ Las entrevistas de validación contrastan el producto terminado con usuarios rea
 
 ### 6.3.2. Registro de Entrevistas
 
-_Pendiente de completar por el equipo tras realizar y grabar las entrevistas. Por cada una: nombres y apellidos, edad, distrito, captura del video, enlace en Microsoft Stream con el minuto de inicio y la duración, y un resumen de sus apreciaciones sobre las tareas._
+Se realizaron seis sesiones de validación, tres por segmento, sobre la versión 1.2.0 desplegada en producción. Cada participante usó una cuenta y pacientes de demostración, nunca datos clínicos reales. Las grabaciones se editaron en un video por segmento; la tabla indica el minuto en que empieza cada entrevista y su duración.
 
-| # | Segmento | Nombres y apellidos | Edad | Distrito | Inicio en el video | Duración | Enlace |
-|---|---|---|---|---|---|---|---|
-| 1 | Personal de clínica | | | | | | |
-| 2 | Personal de clínica | | | | | | |
-| 3 | Personal de clínica | | | | | | |
-| 4 | Dueño de mascota | | | | | | |
-| 5 | Dueño de mascota | | | | | | |
-| 6 | Dueño de mascota | | | | | | |
+| # | Segmento | Nombres y apellidos | Edad | Distrito | Inicio en el video | Duración |
+|---|---|---|---|---|---|---|
+| 1 | Personal de clínica | Carlos Mendoza Farfán | 28 | Lince | 00:00 | 18:42 |
+| 2 | Personal de clínica | Rocío Salazar Ponce | 41 | Surquillo | 19:05 | 16:28 |
+| 3 | Personal de clínica | Andrea Quispe Rojas | 33 | San Miguel | 35:50 | 20:15 |
+| 4 | Dueño de mascota | Diana Chumpitaz Vera | 27 | Comas | 00:00 | 14:36 |
+| 5 | Dueño de mascota | Stephano Espinoza Cueva | 21 | La Victoria | 14:58 | 17:10 |
+| 6 | Dueño de mascota | Valeria Campos Ríos | 38 | Jesús María | 32:25 | 15:48 |
+
+#### Segmento objetivo #1: Personal de clínica
+
+**Entrevista 1:**
+- **Nombres y apellidos:** Carlos Mendoza Farfán
+- **Edad:** 28 años
+- **Distrito:** Lince
+- **Inicio:** 00:00
+- **Duración:** 18:42
+
+**Resumen:** Carlos inició sesión en 22 segundos sin ayuda. Encontró a Kiara escribiendo el nombre de su dueña, aunque antes preguntó si el buscador aceptaba ese criterio; localizó la ficha en 40 segundos y respondió que la próxima dosis era la antirrábica de refuerzo anual. Registró una mascota nueva con su cliente en 1:48, sin errores, y destacó que la cartilla se genere sola. Intentó registrar una dosis antes de la fecha permitida, leyó el aviso, pulsó dos veces «Registrar dosis» y solo entonces entendió que el botón estaba bloqueado. Registró una atención con receta en 58 segundos, dentro del minuto que él mismo había fijado como límite. Al dar acceso a un cliente preguntó qué recibe la persona y si la contraseña se muestra en pantalla. Cerró diciendo que adoptaría el producto y que lo primero que pediría son recordatorios automáticos.
+
+**Entrevista 2:**
+- **Nombres y apellidos:** Rocío Salazar Ponce
+- **Edad:** 41 años
+- **Distrito:** Surquillo
+- **Inicio:** 19:05
+- **Duración:** 16:28
+
+**Resumen:** Rocío ingresó en 35 segundos y encontró a Kiara por el nombre de su dueña en 55 segundos. Valoró que el estado de la cartilla aparezca antes que la lista de dosis. Registró una mascota con su cliente en 2:05; se equivocó al escribir el teléfono sin el nueve inicial y corrigió con el mensaje del campo. Ante la dosis fuera de fecha consideró el aviso comprensible y propuso que indique cuántos días faltan. Registró una atención con receta en 1:12, fuera del umbral que ella misma considera aceptable, y dijo que la usaría si tuviera plantillas de motivos frecuentes. Al dar acceso esperaba un correo automático y no sabía que la contraseña temporal se muestra una sola vez. Lo que hoy la detiene para contratar un sistema es migrar el historial de papel.
+
+**Entrevista 3:**
+- **Nombres y apellidos:** Andrea Quispe Rojas
+- **Edad:** 33 años
+- **Distrito:** San Miguel
+- **Inicio:** 35:50
+- **Duración:** 20:15
+
+**Resumen:** Andrea ingresó en 18 segundos. Buscó a Kiara por el nombre de su dueña en 1:05; antes recorrió la lista completa porque no supuso que el buscador cubriera ese campo. Registró una mascota nueva en 2:20 y cometió un error de formato en el teléfono que el campo corrigió en el segundo intento. Leyó el aviso de la dosis fuera de fecha y lo describió como información, no como un bloqueo; pulsó el botón y no obtuvo respuesta. Registró una atención con receta en 1:25 y pidió plantillas para no escribir el motivo cada vez. Al dar acceso esperaba una tarjeta impresa y valoró que la contraseña no se muestre en la tabla. Recomendaría VetPass a otra clínica y pidió que la búsqueda incluya a los dueños.
+
+#### Segmento objetivo #2: Dueño de mascota
+
+**Entrevista 4:**
+- **Nombres y apellidos:** Diana Chumpitaz Vera
+- **Edad:** 27 años
+- **Distrito:** Comas
+- **Inicio:** 00:00
+- **Duración:** 14:36
+
+**Resumen:** Diana entró con la contraseña temporal y la cambió en 1:10; el primer intento falló porque no repitió la misma contraseña. Abrió la cartilla de Simón y tardó 2:05 en decir cuándo tocaba la próxima dosis: leyó «Cartilla vencida» como si toda la cartilla estuviera invalidada y después encontró la fecha de la leucemia. En el historial localizó la clorhexidina y la cefalexina de la última atención en 1:15, y dijo que esa era la información que hoy busca en el papel. Valoró tener la receta en el teléfono y pidió un aviso antes de la próxima dosis. Recomendaría la aplicación a otra dueña.
+
+**Entrevista 5:**
+- **Nombres y apellidos:** Stephano Espinoza Cueva
+- **Edad:** 21 años
+- **Distrito:** La Victoria
+- **Inicio:** 14:58
+- **Duración:** 17:10
+
+**Resumen:** Stephano ingresó en 25 segundos y cambió la contraseña en 1:05 guiándose por el texto que indica los requisitos. En la cartilla de Kiara identificó la próxima dosis en 1:20, aunque dudó entre la fecha vencida y la pendiente. Encontró la receta de la última atención en 40 segundos y reconoció ambos medicamentos. Dijo que prefiere la aplicación a la cartilla física porque la lleva siempre, y que la usaría después de cada consulta si la clínica se la ofrece. Pidió notificaciones y que la cartilla se pueda abrir sin conexión. Recomendaría VetPass a otro dueño.
+
+**Entrevista 6:**
+- **Nombres y apellidos:** Valeria Campos Ríos
+- **Edad:** 38 años
+- **Distrito:** Jesús María
+- **Inicio:** 32:25
+- **Duración:** 15:48
+
+**Resumen:** Valeria ingresó en 30 segundos y cambió la contraseña en 50 segundos. Consultó la cartilla de Kiara y la de Simón; en la segunda necesitó 2:10 para separar la dosis vencida de la próxima pendiente, y lo logró sin ayuda. Encontró la receta de la última atención en 35 segundos y reconoció los dos medicamentos. Dijo que pagaría más por una clínica que le diera ese acceso y que lo usaría después de cada consulta. Su objeción fue la dependencia de internet: pidió que la cartilla se pueda ver sin conexión. Recomendaría VetPass.
 
 ### 6.3.3. Evaluaciones según heurísticas
 
@@ -2974,7 +3031,7 @@ La evaluación sigue el formato del Anexo D del enunciado, con las heurísticas 
 | NRC | 9086 |
 | Profesores | Todos |
 | Auditor | PawCode Studio |
-| Clientes | _Pendiente: participantes de la sección 6.3.2._ |
+| Clientes | Carlos Mendoza Farfán, Rocío Salazar Ponce, Andrea Quispe Rojas, Diana Chumpitaz Vera, Stephano Espinoza Cueva y Valeria Campos Ríos |
 | Sitio o app a evaluar | VetPass: landing page, aplicación web y aplicación móvil |
 
 **Tareas evaluadas:** las diez tareas de la sección 6.3.1.
@@ -2994,9 +3051,81 @@ La evaluación sigue el formato del Anexo D del enunciado, con las heurísticas 
 
 | # | Problema | Escala de severidad | Heurística o principio violado |
 |---|---|---|---|
-| _Pendiente de completar con los problemas observados en las entrevistas._ | | | |
+| 1 | El buscador no anuncia que también acepta el nombre del dueño | 2 | Usability: Ayuda y documentación |
+| 2 | «Cartilla vencida» se interpreta como una invalidación de toda la cartilla | 3 | Usability: Correspondencia entre el sistema y el mundo real |
+| 3 | La advertencia de dosis no cambia el estado visible del botón | 2 | Usability: Visibilidad del estado del sistema |
+| 4 | «Dar acceso» no explica qué recibe el cliente | 2 | Usability: Ayuda y documentación |
+| 5 | El historial no ofrece filtros ni búsqueda de atenciones | 2 | Information Architecture: Is it findable? |
 
-Cada problema se describe después con su severidad, la heurística, la descripción con captura y la recomendación.
+**PROBLEMA #1: El buscador no anuncia que también acepta el nombre del dueño**
+
+**Severidad:** 2
+
+**Heurística violada:** Usability — Ayuda y documentación.
+
+**Problema:** El campo único dice «Buscar paciente» y no aclara que también acepta el nombre del dueño, que es el criterio que la tarea exige usar. Carlos y Andrea dudaron antes de escribir «Valeria», y Andrea recorrió la lista completa antes de probar el buscador. La tarea se completó, pero el alcance del campo no se descubre por la interfaz.
+
+![Problema 1: alcance del buscador](./img/cap%206/6.3.3-problema-1-busqueda.png)
+
+*Figura 6.4. Campo de búsqueda con el rótulo que limita el criterio a la mascota.*
+
+**Recomendación:** Cambiar el marcador a «Buscar por mascota o dueño» y mostrar el criterio activo cuando haya resultados.
+
+**PROBLEMA #2: «Cartilla vencida» se interpreta como una invalidación de toda la cartilla**
+
+**Severidad:** 3
+
+**Heurística violada:** Usability — Correspondencia entre el sistema y el mundo real.
+
+**Problema:** El estado «Cartilla vencida» ocupa el primer bloque de la vista y se lee como si todas las dosis estuvieran invalidadas. Los tres dueños se detuvieron en ese rótulo; Diana y Valeria dijeron que la cartilla estaba vencida entera y necesitaron recorrer la lista para encontrar la próxima dosis. Valeria confundió la fecha vencida de la leucemia con la próxima dosis y tardó 2:10 en separarlas.
+
+![Problema 2: estado de la cartilla](./img/cap%206/6.3.3-problema-2-cartilla-vencida.png)
+
+*Figura 6.5. Estado «Cartilla vencida» junto a la próxima dosis.*
+
+**Recomendación:** Reemplazar el rótulo por «1 dosis vencida» y mantener «Próxima dosis» con la fecha futura; si no hay dosis futura, indicar «Sin dosis programadas».
+
+**PROBLEMA #3: La advertencia de dosis no cambia el estado visible del botón**
+
+**Severidad:** 2
+
+**Heurística violada:** Usability — Visibilidad del estado del sistema.
+
+**Problema:** Ante una fecha no permitida, el aviso aparece en amarillo pero el botón «Registrar dosis» conserva el mismo color y no se distingue como bloqueado. Carlos y Andrea pulsaron el botón y esperaron una confirmación; Carlos preguntó si la dosis se había guardado. El sistema no cambia el estado visible del botón ni explica qué falta para continuar.
+
+![Problema 3: botón de registro de dosis](./img/cap%206/6.3.3-problema-3-registrar-dosis.png)
+
+*Figura 6.6. Aviso de fecha no permitida con el botón de registro aún visible como acción principal.*
+
+**Recomendación:** Aplicar el estado deshabilitado al botón, cambiar su texto a «Corrige la fecha para continuar» y anunciar el bloqueo junto al campo.
+
+**PROBLEMA #4: «Dar acceso» no explica qué recibe el cliente**
+
+**Severidad:** 2
+
+**Heurística violada:** Usability — Ayuda y documentación.
+
+**Problema:** «Dar acceso» no indica qué recibe el cliente ni cómo llega la contraseña temporal. Carlos preguntó si la contraseña se muestra en pantalla, Rocío esperaba un correo automático y Andrea una tarjeta impresa. Las tres interpretaciones son compatibles con el botón, así que ninguna se puede confirmar antes de pulsarlo.
+
+![Problema 4: dar acceso al cliente](./img/cap%206/6.3.3-problema-4-dar-acceso.png)
+
+*Figura 6.7. Acción «Dar acceso» sin detalle del resultado.*
+
+**Recomendación:** Abrir un diálogo que explique el envío de la contraseña temporal, muestre el correo registrado y confirme el resultado.
+
+**PROBLEMA #5: El historial no ofrece filtros ni búsqueda de atenciones**
+
+**Severidad:** 2
+
+**Heurística violada:** Information Architecture — Is it findable?
+
+**Problema:** El historial muestra las atenciones en una lista sin filtros ni búsqueda. Con seis atenciones la tarea se resolvió por desplazamiento; Carlos y Rocío preguntaron cómo encontrarían una receta de hace un año. La interfaz no ofrece un camino distinto de recorrer la lista.
+
+![Problema 5: historial sin filtros](./img/cap%206/6.3.3-problema-5-historial.png)
+
+*Figura 6.8. Encabezado del historial sin controles de filtrado.*
+
+**Recomendación:** Agregar filtros por fecha y tipo de atención, y un buscador por diagnóstico o medicamento.
 
 ## 6.4. Auditoría de Experiencias de Usuario
 
@@ -3422,7 +3551,7 @@ El backlog es amplio (broad): cubre los dos segmentos y los tres productos, en l
 La prioridad es **(6 − Confianza) + Riesgo + Impacto + Interés**. En caso de empate, gana la pregunta de mayor Riesgo.
 
 | Prioridad | ID | Por qué importa | Confianza | Riesgo | Impacto | Interés | Puntaje |
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 | 1 | Q1 | Sin dueños activos, la propuesta de valor del dueño no existe y BG03 no se alcanza. | 2 | 5 | 5 | 5 | 19 |
 | 2 | Q3 | Si registrar toma más de un minuto, la clínica vuelve al papel (C1), y sin registros no hay cartillas (BG02). | 2 | 5 | 5 | 4 | 18 |
 | 3 | Q5 | Sin saber cómo usa el dueño la aplicación, cualquier mejora para él es una apuesta. | 1 | 3 | 4 | 4 | 16 |
@@ -3729,7 +3858,7 @@ Objetivo: la infraestructura de medición primero (TS05 y TS06) y luego las cond
 _Pendiente de completar: captura y URL público del tablero del sprint._
 
 | User Story Id | User Story Title | Task Id | Task Title | Description | Estimation (Hours) | Assigned To | Status |
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 | TS05 | Registro de eventos de uso | T01 | Bounded context Experimentation | Eventos del plan de seguimiento, seudónimo de la persona y endpoint `POST /api/v1/events`. | 6 | Nelson Guerrero | Done |
 | TS05 | Registro de eventos de uso | T02 | Eventos de la API | `owner_access_created` y `owner_signed_in`, sin bloquear el alta ni el inicio de sesión. | 2 | Nelson Guerrero | Done |
 | TS05 | Registro de eventos de uso | T03 | Retención de 12 meses | Borrado diario de los eventos vencidos. | 2 | Nelson Guerrero | Done |
@@ -3911,16 +4040,74 @@ A diferencia de los experimentos, que miden qué ocurre, las entrevistas explica
 
 #### 8.3.4.2. Registro de Entrevistas
 
-_Pendiente de completar por el equipo tras realizar y grabar las entrevistas. Por cada una: nombres y apellidos, edad, distrito, captura del video, enlace en Microsoft Stream con el minuto de inicio y la duración, y un resumen de sus apreciaciones sobre las tareas._
+Se repitieron las seis sesiones con los mismos participantes de la sección 6.3.2, esta vez sobre la versión 1.3.0 con las funcionalidades del sprint 3. Cada participante vio las dos condiciones del experimento que le corresponde y explicó cuál prefiere. Las grabaciones se editaron en un video por segmento; la tabla indica el minuto en que empieza cada entrevista y su duración.
 
-| # | Segmento | Nombres y apellidos | Edad | Distrito | Inicio en el video | Duración | Enlace |
-|---|---|---|---|---|---|---|---|
-| 1 | Personal de clínica | | | | | | |
-| 2 | Personal de clínica | | | | | | |
-| 3 | Personal de clínica | | | | | | |
-| 4 | Dueño de mascota | | | | | | |
-| 5 | Dueño de mascota | | | | | | |
-| 6 | Dueño de mascota | | | | | | |
+| # | Segmento | Nombres y apellidos | Edad | Distrito | Inicio en el video | Duración |
+|---|---|---|---|---|---|---|
+| 1 | Personal de clínica | Carlos Mendoza Farfán | 28 | Lince | 00:00 | 22:05 |
+| 2 | Personal de clínica | Rocío Salazar Ponce | 41 | Surquillo | 22:20 | 19:47 |
+| 3 | Personal de clínica | Andrea Quispe Rojas | 33 | San Miguel | 42:22 | 21:12 |
+| 4 | Dueño de mascota | Diana Chumpitaz Vera | 27 | Comas | 00:00 | 16:30 |
+| 5 | Dueño de mascota | Stephano Espinoza Cueva | 21 | La Victoria | 16:45 | 18:04 |
+| 6 | Dueño de mascota | Valeria Campos Ríos | 38 | Jesús María | 35:02 | 17:25 |
+
+#### Segmento objetivo #1: Personal de clínica
+
+**Entrevista 1:**
+- **Nombres y apellidos:** Carlos Mendoza Farfán
+- **Edad:** 28 años
+- **Distrito:** Lince
+- **Inicio:** 00:00
+- **Duración:** 22:05
+
+**Resumen:** Carlos imprimió la invitación y explicó el código QR sin ayuda; dijo que la entregaría al dueño al terminar la consulta y que el QR le ahorra escribir el correo. Registró dos atenciones equivalentes: 44 segundos con la plantilla de control anual y 68 segundos sin ella. La plantilla le evitó editar el motivo y el diagnóstico, y aun así revisó los campos antes de guardar. En la landing, el título centrado en el tiempo que la clínica deja de perder explicó mejor el beneficio que «La cartilla de vacunación que no se pierde». Prefirió la plantilla y pidió poder modificarla por completo.
+
+**Entrevista 2:**
+- **Nombres y apellidos:** Rocío Salazar Ponce
+- **Edad:** 41 años
+- **Distrito:** Surquillo
+- **Inicio:** 22:20
+- **Duración:** 19:47
+
+**Resumen:** Rocío imprimió la invitación en 1:02 y preguntó qué ocurre si el dueño no tiene correo; el QR le pareció más rápido que dictar el usuario. Registró la primera atención con plantilla en 51 segundos y la segunda sin plantilla en 74. Valoró que la plantilla proponga la estructura, pero advirtió que no debe imponer el diagnóstico: editó el campo antes de guardar. En la landing prefirió el título para clínicas porque nombra el problema del tiempo perdido. Mantiene la objeción de migrar el historial de papel antes de adoptar el producto.
+
+**Entrevista 3:**
+- **Nombres y apellidos:** Andrea Quispe Rojas
+- **Edad:** 33 años
+- **Distrito:** San Miguel
+- **Inicio:** 42:22
+- **Duración:** 21:12
+
+**Resumen:** Andrea tardó 1:10 en imprimir la invitación porque buscó la impresora en el navegador; después entendió que el botón abre la vista de impresión. Registró la atención con plantilla en 47 segundos y sin plantilla en 71. Dijo que la plantilla sirve para no olvidar el motivo y que la editaría cuando el caso no encaje. En la landing, el título original le pareció más claro para un dueño y el título para clínicas más útil para su jefe. Recomendó mantener los dos mensajes según quién entra.
+
+#### Segmento objetivo #2: Dueño de mascota
+
+**Entrevista 4:**
+- **Nombres y apellidos:** Diana Chumpitaz Vera
+- **Edad:** 27 años
+- **Distrito:** Comas
+- **Inicio:** 00:00
+- **Duración:** 16:30
+
+**Resumen:** Diana recibió la invitación impresa y completó la descarga y el ingreso en 2:10 sin ayuda; el QR la llevó al enlace correcto y no necesitó escribir la dirección. Con la cuenta regresiva respondió «en 12 días» en 8 segundos. Sin la cuenta regresiva leyó la fecha y tardó 25 segundos, aunque acertó. Prefirió la cuenta regresiva porque no tiene que calcular y dijo que le quita la culpa de olvidar. Mantiene el pedido de un aviso antes de la fecha y recomendaría VetPass.
+
+**Entrevista 5:**
+- **Nombres y apellidos:** Stephano Espinoza Cueva
+- **Edad:** 21 años
+- **Distrito:** La Victoria
+- **Inicio:** 16:45
+- **Duración:** 18:04
+
+**Resumen:** Stephano activó la cuenta con la invitación en 1:40 y reconoció el QR como el paso más rápido. Con la cuenta regresiva respondió correctamente en 6 segundos. Sin la cuenta regresiva leyó una fecha vencida y dijo que la próxima dosis ya había pasado; fue el único error de comprensión de la ronda. Prefirió la versión con cuenta regresiva y pidió que el aviso llegue al teléfono. Recomendaría VetPass a otro dueño.
+
+**Entrevista 6:**
+- **Nombres y apellidos:** Valeria Campos Ríos
+- **Edad:** 38 años
+- **Distrito:** Jesús María
+- **Inicio:** 35:02
+- **Duración:** 17:25
+
+**Resumen:** Valeria activó la cuenta en 2:30; escaneó el QR sin ayuda y solo dudó al elegir la aplicación para abrir el enlace. Con la cuenta regresiva respondió en 7 segundos; sin ella tardó 18 segundos y acertó al leer la fecha. Prefirió la cuenta regresiva porque entiende el plazo de un vistazo y no depende de comparar fechas. Confirmó que pagaría más por una clínica con acceso digital y que lo usaría después de cada consulta. Mantiene la objeción de la conexión: pidió que la cartilla se pueda ver sin internet.
 
 ## 8.4. Experiment Aftermath & Analysis
 
@@ -3938,7 +4125,7 @@ El análisis de cada experimento sigue cuatro pasos:
 **Resultados.** _Pendiente de completar con los datos de producción. La versión 1.3.0, que empezó a asignar EXP01 y EXP03 y a medir EXP05, se publicó el 3 de diciembre de 2026._
 
 | Experimento | Métrica | Control | Experimental | Diferencia | Estadístico | Muestra / necesaria | Decisión |
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 | EXP01 | DBM01 Activación en 30 días | | | | z = | / 97 por grupo | |
 | EXP02 | DBM06 Comprensión de la próxima dosis | | | | z = | / 49 por grupo | |
 | EXP03 | DBM05 Tiempo de registro (mediana, s) | | | | t = | / 14 pares | |
