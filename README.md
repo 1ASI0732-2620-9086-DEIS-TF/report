@@ -64,6 +64,7 @@
 | 1.7 | 2026-12-02 | Guerrero Tomas Nelson Fabrizio | Trabajo Final: Student Outcome (TB2 de Guerrero Tomas), 8.3.3 con el sprint 3 y las evidencias To-Be de los cuatro productos, 8.3.4.1 diseño de entrevistas To-Be, Matriz de Evaluación Ética y de Impacto y conclusiones del Trabajo Final; evento `landing_viewed` en 8.2.2 y 8.2.8. |
 | 1.8 | 2026-12-03 | Cuba Pareja Joaquin | Student Outcome: subsección de Cuba Pareja y sus acciones del AV1, TB1, AV2 y TB2 en el cuadro; AV1 y AV2 de Guerrero Tomas; foto en 1.1.2. |
 | 1.9 | 2026-12-03 | Cuba Pareja Joaquin | 8.4.2 Re-scored and Re-prioritized Question Backlog y 8.5.1 Learning Workflow con la evidencia de las entrevistas de validación; conclusiones y recomendaciones actualizadas. |
+| 1.10 | 2026-12-03 | Cuba Pareja Joaquin | 5.1.1: GitHub Issues y Pull Requests para la gestión del proyecto, GitHub Actions y Dependabot, y las herramientas de pruebas y análisis de la web y la app móvil. |
 | 1.9 | 2026-12-03 | Cuba Pareja Joaquin | Entrevistas de validación: registro de las seis sesiones y evaluación heurística en 6.3.2 y 6.3.3; registro de las entrevistas To-Be en 8.3.4.2. |
 
 <div style="page-break-after: always;"></div>
@@ -2128,7 +2129,7 @@ Herramientas que usa el equipo, por tipo de actividad.
 
 | Actividad | Producto | Uso en el proyecto | Ruta |
 |---|---|---|---|
-| Project Management | _Pendiente de completar (Trello, Jira, YouTrack o Pivotal Tracker)_ | Tablero de cada sprint | _Pendiente de completar._ |
+| Project Management | GitHub Issues y Pull Requests | Seguimiento de las tareas de cada sprint, de los incidentes de producción y de la revisión de cada cambio | https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/issues · https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pulls |
 | Project Management | GitHub | Repositorio, releases y analíticos de colaboración | https://github.com/1ASI0732-2620-9086-DEIS-TF |
 | Requirements Management | UXPressia | User Personas, Journey Maps, Empathy Maps e Impact Map | https://uxpressia.com |
 | Requirements Management | Miro | Sesiones de Empathy Mapping | https://miro.com |
@@ -2136,14 +2137,19 @@ Herramientas que usa el equipo, por tipo de actividad.
 | Software Architecture | Structurizr, LucidChart y Vertabelo | C4 Model, diagramas UML y base de datos | https://structurizr.com · https://www.lucidchart.com · https://vertabelo.com |
 | Software Development | Visual Studio Code | Editor de código | https://code.visualstudio.com/download |
 | Software Development | .NET 10 SDK (ASP.NET Core, EF Core, Npgsql) | RESTful API | https://dotnet.microsoft.com/download/dotnet/10.0 |
-| Software Development | Node.js 26, Vite 8, Vue 3.5 y PrimeVue 4.5 | Aplicación web | https://nodejs.org/en/download · https://primevue.org |
+| Software Development | Node.js 26, Vite 8, Vue 3.5, PrimeVue 4.5, Pinia, Vue Router y vue-i18n | Aplicación web | https://nodejs.org/en/download · https://primevue.org |
 | Software Development | Flutter 3.47 y Android Studio | Aplicación móvil y emulador | https://docs.flutter.dev/get-started/install · https://developer.android.com/studio |
 | Software Development | Supabase | Base de datos PostgreSQL y autenticación | https://supabase.com |
 | Software Development | Git y GitHub CLI | Control de versiones | https://git-scm.com/downloads · https://cli.github.com |
 | Software Development | Claude Code | Asistente de programación con IA; figura como coautor en los commits | https://claude.com/claude-code |
 | Software Testing | Swagger UI, curl y Puppeteer | Pruebas manuales y scripts de verificación | https://pptr.dev |
 | Software Testing | xUnit y Reqnroll | Pruebas unitarias, de integración y BDD (capítulo VI) | https://xunit.net · https://reqnroll.net |
+| Software Testing | Vitest y Playwright | Pruebas unitarias de la web y pruebas de sistema de la web y la landing | https://vitest.dev · https://playwright.dev |
+| Software Testing | flutter_test e integration_test | Pruebas unitarias y de sistema de la app móvil en el emulador de Android | https://docs.flutter.dev/testing |
+| Software Testing | ESLint, dotnet format, jscpd y CodeQL | Convenciones de código, duplicación y análisis de seguridad (sección 6.2) | https://eslint.org · https://github.com/kucherenko/jscpd · https://codeql.github.com |
+| Software Deployment | GitHub Actions | Pipelines de integración continua, análisis de código, release, comprobación posterior al despliegue y monitoreo (capítulo VII) | https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/actions |
 | Software Deployment | Vercel y Docker | Publicación de la landing, la web y la API | https://vercel.com |
+| Software Deployment | Dependabot | Actualización semanal de las dependencias | https://docs.github.com/code-security/dependabot |
 | Software Deployment | GitHub Releases | Distribución del APK | https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/releases |
 | Software Documentation | Swagger (OpenAPI 3.0) y Markdown | Documentación de la API, informe y guías | https://vetpass-api.vercel.app/swagger |
 
