@@ -3533,7 +3533,7 @@ Estas son las únicas métricas que pueden usar las Experiment Cards. Cada una s
 | DBM04 | Retención de clínicas a 90 días | Clínicas activas en el día 90 ÷ clínicas incorporadas hace 90 días o más | Consulta a la base de datos | ≥ 80 % | BG04 |
 | DBM05 | Tiempo de registro de una atención | Mediana de los segundos entre abrir el formulario de nueva atención y guardarla | Eventos `visit_form_opened` y `visit_saved` de la web | ≤ 60 s | BG02 |
 | DBM06 | Comprensión de la próxima dosis | Dueños que responden correctamente cuándo toca la próxima dosis ÷ dueños consultados | Pregunta dentro de la aplicación tras ver la cartilla (`next_dose_answered`) | ≥ 80 % | BG03 |
-| DBM07 | Tasa de clic en el llamado principal de la landing | Clics en «Solicitar una demostración» ÷ visitas a la portada | Vercel Web Analytics y evento `landing_cta_clicked` | ≥ 6 % | BG01 |
+| DBM07 | Tasa de clic en el llamado principal de la landing | Clics en «Solicitar una demostración» ÷ visitas a la portada | Eventos `landing_viewed` y `landing_cta_clicked`, por variante | ≥ 6 % | BG01 |
 | DBM08 | Retorno del dueño | Dueños activados que abren la aplicación al menos dos veces en 30 días ÷ dueños activados | Evento `app_opened` de la aplicación móvil | ≥ 50 % | BG03 |
 | DBM09 | Consultas de la cartilla | Aperturas de la cartilla ÷ aperturas de la aplicación | Eventos `card_viewed` y `app_opened` | Referencial | BG03 |
 | DBM10 | Tiempo para dar acceso | Mediana de los segundos entre abrir «Dar acceso» y crear la cuenta del dueño | Eventos `access_dialog_opened` y `owner_access_created` de la web y la API | ≤ 90 s | BG03 |
@@ -3623,7 +3623,8 @@ Los eventos se envían a un endpoint propio de la API (`POST /api/v1/events`) y 
 
 | Evento | Producto | Se emite cuando | Propiedades | Métrica |
 |---|---|---|---|---|
-| `landing_cta_clicked` | Landing | Se hace clic en «Solicitar una demostración» | `variant` | DBM07 |
+| `landing_viewed` | Landing | Se carga la portada | `variant` de EXP05 | DBM07 |
+| `landing_cta_clicked` | Landing | Se hace clic en «Solicitar una demostración» | `variant` de EXP05 | DBM07 |
 | `access_dialog_opened` | Web | Se abre «Dar acceso» para un cliente | `variant` de EXP01 | DBM10 |
 | `owner_access_created` | API | La clínica crea el acceso de un dueño | `clinicId`, `variant` de EXP01 | DBM01 y DBM10 |
 | `owner_signed_in` | API | Un dueño inicia sesión | `firstTime` | DBM01 |
@@ -3641,6 +3642,8 @@ Los eventos se envían a un endpoint propio de la API (`POST /api/v1/events`) y 
 - Los eventos se borran a los 12 meses.
 
 DBM02, DBM03, DBM04 y DBM12 no necesitan eventos: se calculan con los datos que la plataforma ya guarda. DBM13 la calcula Vercel Web Analytics.
+
+`landing_viewed` se agregó al implementar US23: Vercel Web Analytics cuenta las visitas, pero no distingue la variante de EXP05, y DBM07 necesita el denominador de cada condición.
 
 ## 8.3. Experimentation
 
@@ -3687,7 +3690,55 @@ El backlog To-Be suma 23 Story Points en ocho historias. Su implementación, la 
 
 #### 8.3.3.1. To-Be Sprint Backlogs
 
-_Pendiente de completar._
+El backlog To-Be de la sección 8.3.2 se implementó en un sprint, el tercero del proyecto. Como en los sprints anteriores, cada historia avanzó en su rama `feature/**` y llegó a `develop` por pull request con el pipeline en verde.
+
+**Sprint Planning 3**
+
+| Sprint # | Sprint 3 |
+|---|---|
+| **Sprint Planning Background** | |
+| Date | _Pendiente de completar._ |
+| Time | _Pendiente de completar._ |
+| Location | _Pendiente de completar._ |
+| Prepared By | Guerrero Tomas, Nelson Fabrizio |
+| Attendees (to planning meeting) | _Pendiente de completar._ |
+| Sprint 2 Review Summary | Los cuatro productos quedaron en producción con la versión 1.2.0, con integración, entrega y despliegue continuos, análisis estático y monitoreo (capítulos VI y VII). |
+| Sprint 2 Retrospective Summary | Acierto: el pipeline detectó defectos antes de producción. Mejora: aplicar las migraciones de base de datos dentro del pipeline. _Pendiente de completar: opiniones de los integrantes._ |
+| **Sprint Goal & User Stories** | |
+| Sprint 3 Goal | Nuestro foco está en que VetPass mida su uso y compare variantes sin identificar a nadie. Creemos que entrega al equipo la evidencia para decidir qué cambios adoptar, y a clínicas y dueños las mejoras que los experimentos ponen a prueba. Se confirmará cuando los cuatro productos registren los eventos del plan de seguimiento y cada experimento muestre a cada persona siempre la misma condición. |
+| Sprint 3 Velocity | 23 Story Points |
+| Sum of Story Points | 23 Story Points (TS05, TS06 y US19 a US24) |
+
+**Aspect Leaders and Collaborators**
+
+| Team Member | GitHub Username | Landing Page | RESTful API | Aplicación web | Aplicación móvil |
+|---|---|---|---|---|---|
+| Guerrero Tomas, Nelson Fabrizio | Nelsoondev | L | L | L | L |
+| _Pendiente de completar._ | | | | | |
+
+**Sprint Backlog 3**
+
+Objetivo: la infraestructura de medición primero (TS05 y TS06) y luego las condiciones de cada experimento, en el orden del backlog To-Be.
+
+_Pendiente de completar: captura y URL público del tablero del sprint._
+
+| User Story Id | User Story Title | Task Id | Task Title | Description | Estimation (Hours) | Assigned To | Status |
+|---|---|---|---|---|---|---|---|
+| TS05 | Registro de eventos de uso | T01 | Bounded context Experimentation | Eventos del plan de seguimiento, seudónimo de la persona y endpoint `POST /api/v1/events`. | 6 | Nelson Guerrero | Done |
+| TS05 | Registro de eventos de uso | T02 | Eventos de la API | `owner_access_created` y `owner_signed_in`, sin bloquear el alta ni el inicio de sesión. | 2 | Nelson Guerrero | Done |
+| TS05 | Registro de eventos de uso | T03 | Retención de 12 meses | Borrado diario de los eventos vencidos. | 2 | Nelson Guerrero | Done |
+| TS06 | Asignación de variantes | T04 | Sorteo y asignación estable | Endpoint `POST /api/v1/experiments/{key}/assignment` y asignación guardada. | 4 | Nelson Guerrero | Done |
+| TS06 | Asignación de variantes | T05 | Sin solapamiento | EXP02 excluye a los participantes de EXP01 mientras EXP01 asigna. | 1 | Nelson Guerrero | Done |
+| US19 | Invitación con código QR para el dueño | T06 | Sorteo al dar acceso | El diálogo «Dar acceso» pide la condición de EXP01 y registra `access_dialog_opened`. | 2 | Nelson Guerrero | Done |
+| US19 | Invitación con código QR para el dueño | T07 | Invitación imprimible | Tarjeta con el código QR de descarga y el usuario, sin la contraseña. | 3 | Nelson Guerrero | Done |
+| US22 | Plantillas de motivos frecuentes | T08 | Plantillas | Cinco motivos que completan el formulario, alternados por atención guardada. | 3 | Nelson Guerrero | Done |
+| US22 | Plantillas de motivos frecuentes | T09 | Tiempo de registro | Eventos `visit_form_opened` y `visit_saved` con la duración. | 1 | Nelson Guerrero | Done |
+| US24 | Medición del uso de la aplicación móvil | T10 | Cola sin conexión | Eventos guardados en el teléfono y enviados al volver la red. | 4 | Nelson Guerrero | Done |
+| US24 | Medición del uso de la aplicación móvil | T11 | Eventos de uso | `app_opened`, `card_viewed` y `history_viewed`. | 2 | Nelson Guerrero | Done |
+| US20 | Cuenta regresiva de la próxima dosis | T12 | Cuenta regresiva | Días que faltan o que pasaron desde la próxima dosis, en la condición experimental de EXP02. | 2 | Nelson Guerrero | Done |
+| US21 | Pregunta sobre la próxima dosis | T13 | Pregunta única | Tres plazos y «Omitir», una sola vez y pasadas 24 horas en EXP02. | 3 | Nelson Guerrero | Done |
+| US23 | Mensaje principal dirigido a clínicas | T14 | Sorteo en el navegador | Título para clínicas en la condición experimental de EXP05, en español e inglés. | 2 | Nelson Guerrero | Done |
+| US23 | Mensaje principal dirigido a clínicas | T15 | Eventos de la landing | `landing_viewed` y `landing_cta_clicked`, y política de privacidad actualizada. | 1 | Nelson Guerrero | Done |
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
@@ -3749,7 +3800,28 @@ _Pendiente de completar._
 
 ## Matriz de Evaluación Ética y de Impacto
 
-_Pendiente de completar._
+La matriz evalúa las decisiones del ciclo de vida de VetPass frente a los principios del Código de Ética de Ingeniería de Software de ACM/IEEE y del Código de Ética del CIP, y frente a su impacto social, económico, ambiental y global. Cada fila nombra la evidencia en el producto o en el pipeline, el riesgo que sigue abierto y la acción que lo atiende.
+
+**Responsabilidad ética y profesional**
+
+| Principio | Decisión en VetPass | Evidencia | Riesgo abierto | Acción |
+|---|---|---|---|---|
+| Interés público (ACM/IEEE 1) | La plataforma valida las dosis con las guías de la WSAVA, pero la decisión clínica queda en manos del veterinario. | Mensajes con la edad exigida (sección 4.6.3) y acuerdo de servicio (sección 5.2.4). | Que el personal confíe en el sistema por encima de su criterio. | El acuerdo de servicio declara que la decisión clínica es del veterinario. |
+| Privacidad de clientes y dueños (ACM/IEEE 1 y 3) | Solo la API accede a la base; cada clínica ve solo sus datos y cada dueño, solo los suyos. | Pruebas de aislamiento por clínica y por dueño en el pipeline (sección 6.1). | Una regresión que vuelva a abrir el acceso entre clínicas, como el defecto corregido con el hotfix 1.0.2. | La prueba que lo detectó corre en cada pull request. |
+| Experimentos con personas (ACM/IEEE 1) | Ninguna condición oculta información clínica ni retrasa un aviso: el control de EXP02 sigue mostrando la fecha y las plantillas de EXP03 se editan por completo. | Reglas de la sección 8.2.6 e historias US20 y US22. | Que un dueño no sepa que participa en una comparación. | La política de privacidad de la landing explica la medición y para qué sirve. |
+| Datos mínimos (ACM/IEEE 3) | Los eventos llevan un seudónimo, la clínica, la fecha y las propiedades del plan; la API descarta cualquier otra propiedad. | TS05-E3, probado con un correo enviado como propiedad, y borrado de los eventos a los 12 meses. | El seudónimo se puede recalcular con acceso a la base: es seudonimización, no anonimización. | Se declara así en la sección 8.2.8; el acceso a la base queda limitado a la API. |
+| Calidad del producto (ACM/IEEE 3) | Ningún cambio llega a producción sin el pipeline en verde. | 215 pruebas del backend, pruebas E2E, análisis estático y monitoreo (capítulos VI y VII). | Las migraciones de base de datos aún se aplican a mano. | Llevar las migraciones al pipeline (recomendación de las conclusiones). |
+| Juicio y transparencia (ACM/IEEE 4 y 6) | El informe solo describe lo que el pipeline hace, y declara el uso de un asistente de IA en el desarrollo. | Secciones 5.1.1 y 5.2.8, y registro de versiones del informe. | Atribuir al equipo trabajo que hizo la herramienta. | Cada integrante revisa y defiende lo que entrega, y el uso de IA queda declarado. |
+| Credenciales (CIP, deber de lealtad con el cliente) | Las contraseñas temporales no se guardan en ningún sitio legible, y la invitación impresa no incluye la contraseña. | US05, US18 y US19-E2. | Que la contraseña temporal quede anotada en un papel. | La aplicación obliga a reemplazarla por una propia en el primer ingreso (US17). |
+
+**Impacto de la solución**
+
+| Contexto | Impacto positivo | Impacto negativo o riesgo | Medida |
+|---|---|---|---|
+| Social | El dueño tiene la cartilla siempre disponible: una vacuna antirrábica verificable importa para la salud de la mascota y para la salud pública. | Los dueños sin smartphone o con poca familiaridad digital quedan con menos beneficios. | La clínica conserva el registro completo y puede consultarlo con el dueño en la atención; EXP01 mide si la invitación facilita la activación. |
+| Económico | Clínicas pequeñas acceden a una herramienta sin licencias costosas; el producto corre en planes gratuitos que se apagan sin tráfico. | Depender de planes gratuitos: Supabase pausó la base en noviembre de 2026 (sección 7.4). | El monitoreo detecta la pausa y la comprobación periódica la evita; el modelo de negocio debe cubrir un plan pagado al crecer. |
+| Ambiental | Menos cartillas de papel y servicios que no consumen cómputo cuando no hay tráfico. | La invitación de EXP01 vuelve a imprimir papel. | La invitación es una tarjeta pequeña y solo se adopta si EXP01 demuestra que eleva la activación. |
+| Global | El esquema sigue guías internacionales (WSAVA) y los productos están en español e inglés. | El esquema real varía entre países y clínicas. | El esquema se guarda como plantilla en la base (tabla `schedule_items`, sección 4.10), de modo que puede adaptarse por país. |
 
 <div style="page-break-after: always;"></div>
 
