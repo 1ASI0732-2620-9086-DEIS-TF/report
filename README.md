@@ -61,6 +61,7 @@
 | 1.4 | 2026-11-07 | Guerrero Tomas Nelson Fabrizio | Evidencias de la primera entrega y el primer despliegue por el pipeline (versión 1.1.0) en 7.2 y 7.3. |
 | 1.5 | 2026-11-09 | Guerrero Tomas Nelson Fabrizio | Avance 2: secciones 6.2 Static testing & Verification, 6.3 Validation Interviews (diseño), 6.4 (estructura), 7.4 Continuous Monitoring y 8.1 a 8.3.2 Experiment-Driven Development; 5.1.3 actualizada; Collaboration Insights del Avance 1; Anexo C. |
 | 1.6 | 2026-11-12 | Guerrero Tomas Nelson Fabrizio | Evidencias de la versión 1.2.0: pipeline con el análisis estático, resultado de CodeQL y primer incidente real del monitoreo. |
+| 1.7 | 2026-12-02 | Guerrero Tomas Nelson Fabrizio | Trabajo Final: 8.3.3 con el sprint 3 y las evidencias To-Be de los cuatro productos, 8.3.4.1 diseño de entrevistas To-Be, Matriz de Evaluación Ética y de Impacto y conclusiones del Trabajo Final; evento `landing_viewed` en 8.2.2 y 8.2.8. |
 
 <div style="page-break-after: always;"></div>
 
@@ -3740,6 +3741,41 @@ _Pendiente de completar: captura y URL público del tablero del sprint._
 | US23 | Mensaje principal dirigido a clínicas | T14 | Sorteo en el navegador | Título para clínicas en la condición experimental de EXP05, en español e inglés. | 2 | Nelson Guerrero | Done |
 | US23 | Mensaje principal dirigido a clínicas | T15 | Eventos de la landing | `landing_viewed` y `landing_cta_clicked`, y política de privacidad actualizada. | 1 | Nelson Guerrero | Done |
 
+**Development Evidence for Sprint Review**
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/experiment-tracking | 97fc8f7 | feat(backend): registro de eventos y asignacion de variantes (TS05, TS06) | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/experiment-tracking | 4aafe8b | test(backend): eventos de uso y asignacion de variantes | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/experiment-tracking | 2bc825a | test(backend): leer las propiedades con JsonElement.Parse | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/experiment-tracking | 0377946 | test(backend): no adelantar el reloj compartido de las pruebas de integracion | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/experiment-tracking | a49979b | test(backend): contar los endpoints de eventos y experimentos en el contrato OpenAPI | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/experiment-tracking | 96e96a3 | feat(backend): evento landing_viewed para el denominador de EXP05 | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/experiment-tracking | 096175a | feat(backend): borrar los eventos de uso a los 12 meses | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/owner-invitation-and-visit-templates | c48c6df | feat(web): invitacion con codigo QR y plantillas de motivos frecuentes (US19, US22) | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/owner-invitation-and-visit-templates | f8dc9b8 | test(web): capturas de evidencia de US19 y US22 en el reporte de Playwright | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/mobile-experiments | 7bdec6a | feat(mobile): medicion del uso, cuenta regresiva y pregunta de la proxima dosis (US24, US20, US21) [mobile-e2e] | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/landing-experiment | 9470f7e | feat(landing): prueba A/B del titulo principal (US23) | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/landing-experiment | d142415 | test(landing): prueba A/B del titulo y sus eventos | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/landing-experiment | bad4a60 | test(landing): captura de evidencia del titulo para clinicas | — | 02/12/2026 |
+| 1ASI0732-2620-9086-DEIS-TF/vetpass | feature/landing-experiment | 557b8dd | test(landing): fijar la condicion de control en las pruebas del titulo actual | — | 02/12/2026 |
+
+**Testing Suite Evidence for Sprint Review**
+
+| Suite | Pruebas nuevas | Qué verifican |
+|---|---|---|
+| Unitarias del backend (xUnit) | Plan de seguimiento, seudónimos, sorteo y servicio de experimentación | Cada criterio de TS05 y TS06, incluido el reparto entre 45 % y 55 % con 1 000 sujetos de semilla fija. |
+| Integración del backend (PostgreSQL en contenedor) | `ExperimentationTests` | Eventos por rol y anónimos, sesión vencida, embudo de EXP01, EXP02 frente a EXP01, borrado a los 12 meses y contrato OpenAPI. |
+| Web (Vitest y Playwright) | Experimentos, plantillas y tres pruebas de sistema | Alternancia de EXP03, invitación solo en la condición experimental y sin contraseña, y plantilla editada. |
+| Landing (Playwright) | Tres pruebas de sistema | Título de cada condición, sorteo estable y eventos con su variante. |
+| Móvil (Flutter) | `experimentation_test.dart` | Cuenta regresiva, cola sin conexión, eventos rechazados y regla de las 24 horas. |
+
+Las cuatro ramas terminaron con el pipeline completo en verde, incluidas las pruebas de sistema de la web, de la landing y de la app móvil en el emulador.
+
+**Software Deployment Evidence for Sprint Review**
+
+_Pendiente de completar: las cuatro PR esperan la revisión y la fusión a `develop`. La versión 1.3.0 se publicará con el flujo de release de la sección 7.3, después de aplicar las dos migraciones nuevas a producción y de agregar la landing a los orígenes permitidos de la API._
+
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
 **US23 · Mensaje principal dirigido a clínicas (EXP05).** La landing sortea cada visita en el navegador, como decidió la sección 8.2.6. En la condición experimental, el título principal pasa a ser «Los antecedentes de cada paciente, en segundos y sin buscar en cuadernos», también traducido al inglés. El sorteo se guarda en el navegador, de modo que la visita ve siempre el mismo título al volver (TS06-E1).
@@ -3808,7 +3844,29 @@ Las pruebas unitarias y de integración del contexto cubren cada criterio de TS0
 
 #### 8.3.3.6. Team Collaboration Insights
 
-_Pendiente de completar._
+El sprint 3 se organizó en cuatro ramas `feature/**`, una por producto, cada una con su pull request hacia `develop`. Las ramas de la web, la app móvil y la landing parten de la rama de la API, porque usan sus endpoints. Por eso la PR de la API se fusiona primero.
+
+| Pull request | Rama | Historias | Commits propios | Líneas añadidas | Estado |
+|---|---|---|---|---|---|
+| [#31](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/31) | `feature/experiment-tracking` | TS05, TS06 | 7 | 3 255 | Abierta, CI en verde |
+| [#32](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/32) | `feature/owner-invitation-and-visit-templates` | US19, US22 | 2 | 833 | Abierta, CI en verde |
+| [#33](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/33) | `feature/mobile-experiments` | US24, US20, US21 | 1 | 585 | Abierta, CI en verde |
+| [#34](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/34) | `feature/landing-experiment` | US23 | 4 | 128 | Abierta, CI en verde |
+
+Las líneas de cada rama se cuentan desde la rama de la API. Las de la API incluyen 1 614 de las dos migraciones y de la instantánea del modelo, generadas por Entity Framework Core.
+
+**Lo que aportó el pipeline.** De los 14 commits, cuatro corrigen problemas que el pipeline encontró antes de la revisión:
+
+- Una regla de análisis estático (CA2026) que el SDK local no aplica y el del CI sí.
+- Una prueba que adelantaba el reloj compartido y rompía a las siguientes.
+- El contrato OpenAPI, que cuenta las rutas publicadas.
+- Una prueba de la landing que asumía el título de control y fallaba según el sorteo.
+
+Ninguno llegó a `develop`.
+
+**Uso de IA.** Como en los sprints anteriores (sección 5.1.1), el desarrollo se hizo con un asistente de IA. Cada cambio pasó por el mismo pipeline y queda sujeto a la revisión de otro integrante en su pull request (sección 6.2.2).
+
+_Pendiente de completar: aporte de cada integrante del equipo y capturas de las Insights de GitHub (contribuidores, actividad de commits y frecuencia de código) tras la fusión del sprint._
 
 ### 8.3.4. To-Be Validation Interviews
 
@@ -3923,13 +3981,22 @@ Avance al Avance 2:
 - **Experimentos.** Las preguntas del equipo se ordenaron por riesgo e impacto. Las cinco primeras tienen su experimento diseñado, con métricas, condiciones y tamaño de muestra. El cálculo muestra que el experimento de la landing (EXP05) no alcanza significancia con el tráfico actual, y se decidió correrlo como prueba direccional en lugar de prometer un resultado que no se puede obtener.
 - **Validación pendiente.** Las entrevistas de validación y la auditoría de UX están diseñadas, pero aún no realizadas.
 
+Avance al Trabajo Final:
+
+- **Medición propia.** Los cuatro productos registran los eventos del plan de seguimiento en la base de VetPass, sin terceros. Cada persona se identifica con un seudónimo, las propiedades no declaradas se descartan y los eventos se borran a los 12 meses. Medir nunca bloquea el uso: si la API no responde, la web y la landing siguen funcionando y la app móvil guarda los eventos hasta recuperar la red.
+- **Experimentos listos para correr.** EXP01, EXP02, EXP03 y EXP05 tienen sus condiciones implementadas, y la API asigna a cada persona una condición estable. Qué experimento asigna se decide en la configuración, sin publicar una versión nueva, y EXP02 no se solapa con EXP01.
+- **Decisiones que surgieron al implementar.** Se agregó `landing_viewed`, porque sin las visitas de cada variante no se puede calcular DBM07 por grupo. Se implementó el borrado a los 12 meses, que la sección 8.2.8 prometía y aún no se cumplía.
+- **Calidad.** Las 23 Story Points del backlog To-Be llegaron con pruebas en las cinco suites, y el pipeline detectó cuatro problemas antes de la revisión.
+- **Validación pendiente.** Los experimentos aún no tienen resultados: necesitan tiempo de uso real, y EXP01 requiere hasta 97 dueños por grupo (sección 8.2.5). Las conclusiones sobre las hipótesis corresponden a la sección 8.4.
+
 Recomendaciones para las siguientes etapas:
 
-1. Realizar las entrevistas de validación y la auditoría cruzada antes de implementar el backlog To-Be, para que sus hallazgos lo corrijan.
-2. Implementar primero el registro de eventos y la asignación de variantes (TS05 y TS06), que todos los experimentos necesitan.
-3. Exigir la revisión de otro integrante en cada pull request (sección 6.2.2).
-4. Llevar las migraciones de base de datos al pipeline.
-5. Evaluar un entorno Stage permanente si las validaciones con usuarios lo necesitan.
+1. Publicar la versión 1.3.0 y abrir EXP01 y EXP03 en las clínicas participantes cuanto antes: el tamaño de muestra de EXP01 es el que más tiempo exige.
+2. Revisar las líneas base estimadas con las dos primeras semanas de datos, y recalcular las muestras si se alejan de lo supuesto.
+3. Realizar las entrevistas de validación, las To-Be y la auditoría cruzada, para explicar los resultados de los experimentos.
+4. Exigir la revisión de otro integrante en cada pull request (sección 6.2.2).
+5. Llevar las migraciones de base de datos al pipeline: este sprint agregó dos que deben aplicarse a mano.
+6. Evaluar un entorno Stage permanente si las validaciones con usuarios lo necesitan.
 
 ### Video App Validation
 
