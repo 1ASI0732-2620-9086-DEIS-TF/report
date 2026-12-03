@@ -3742,19 +3742,69 @@ _Pendiente de completar: captura y URL público del tablero del sprint._
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
-_Pendiente de completar._
+**US23 · Mensaje principal dirigido a clínicas (EXP05).** La landing sortea cada visita en el navegador, como decidió la sección 8.2.6. En la condición experimental, el título principal pasa a ser «Los antecedentes de cada paciente, en segundos y sin buscar en cuadernos», también traducido al inglés. El sorteo se guarda en el navegador, de modo que la visita ve siempre el mismo título al volver (TS06-E1).
+
+La landing envía dos eventos con su variante: `landing_viewed`, al cargar la portada, y `landing_cta_clicked`, al hacer clic en «Solicitar una demostración» (US23-E2). Identifica al visitante con un valor aleatorio guardado en su navegador, sin cookies. La política de privacidad se actualizó para explicarlo.
+
+Las pruebas de sistema de la landing verifican el título de cada condición, la estabilidad del sorteo al recargar y los dos eventos con su variante.
+
+![Título para clínicas](./img/cap%208/8.3.3.2-us23-titulo-clinicas.png)
+
+*Figura 8.1. Portada en la condición experimental de EXP05, capturada por las pruebas de sistema.*
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
-_Pendiente de completar._
+**US19 · Invitación con código QR para el dueño (EXP01).** Al abrir «Dar acceso», la aplicación pide a la API la condición de EXP01 del cliente y registra `access_dialog_opened`. Si el cliente cayó en la condición experimental, al mostrar la contraseña temporal aparece «Imprimir invitación» (US19-E1). La tarjeta lleva el nombre del dueño, la clínica, el código QR de descarga de la aplicación y el usuario, y no la contraseña (US19-E2). Al imprimir, la tarjeta es lo único que sale en el papel.
+
+![Dar acceso con invitación](./img/cap%208/8.3.3.3-us19-dar-acceso.png)
+
+*Figura 8.2. Diálogo «Dar acceso» en la condición experimental de EXP01.*
+
+![Invitación impresa](./img/cap%208/8.3.3.3-us19-invitacion-impresa.png)
+
+*Figura 8.3. Vista de impresión de la invitación: código QR y usuario, sin la contraseña.*
+
+**US22 · Plantillas de motivos frecuentes (EXP03).** El formulario de nueva atención ofrece los cinco motivos de la Experiment Card: control anual, vacunación, desparasitación, control de peso y dermatológico. Cada uno completa el motivo y una estructura sugerida del diagnóstico y del tratamiento, que el veterinario edita antes de guardar (US22-E1 y E2). Como EXP03 es intra-sujeto, la API fija con qué condición empieza cada miembro del personal, y la aplicación alterna la condición en cada atención guardada. En ambas condiciones se registran `visit_form_opened` y `visit_saved`, este último con la duración del registro en segundos (US22-E3).
+
+![Plantillas de motivos frecuentes](./img/cap%208/8.3.3.3-us22-plantillas.png)
+
+*Figura 8.4. Formulario de nueva atención con la plantilla «Control anual» aplicada.*
+
+Las pruebas de sistema crean clientes hasta tener uno en cada condición de EXP01 y comprueban que solo la experimental ofrece la invitación, y que la tarjeta no contiene la contraseña. También aplican una plantilla, la editan y verifican en la API que se guardó lo escrito. Si la medición falla, la aplicación sigue funcionando y muestra la versión actual.
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
-_Pendiente de completar._
+**US24 · Medición del uso de la aplicación móvil.** La aplicación registra `app_opened` al abrirse con sesión, y de nuevo al volver tras media hora en segundo plano. También registra `card_viewed` y `history_viewed` al consultar la cartilla o el historial de una mascota (US24-E1). Los eventos no llevan el nombre ni el correo del dueño: la API los asocia a su seudónimo. Sin red, los eventos esperan en el teléfono con el momento en que ocurrieron, y salen en orden cuando la aplicación vuelve a tener conexión (US24-E2). Al cerrar la sesión se descartan los pendientes, para no atribuirlos a otro dueño.
+
+**US20 · Cuenta regresiva de la próxima dosis (EXP02).** En la condición experimental, la cartilla dice cuántos días faltan para la próxima dosis («en 12 días · 19/11/2026») o hace cuántos venció («vencida hace 3 días»). En la condición de control muestra solo la fecha, como antes (US20-E1 a E3).
+
+**US21 · Pregunta sobre la próxima dosis (EXP02).** A quien participa en EXP02, pasadas 24 horas desde su entrada al experimento, la aplicación le pregunta una sola vez, al cerrar la ficha de su mascota, cuándo toca la próxima vacuna. Las tres opciones son plazos: «ya venció o vence esta semana», «este mes» o «en más de un mes». La respuesta se registra como `next_dose_answered`, con su variante y si fue correcta. «Omitir» no registra nada y la pregunta no vuelve a aparecer (US21-E1 y E2).
+
+Las pruebas de la aplicación verifican la cuenta regresiva en ambas condiciones, la cola sin conexión y la regla de las 24 horas. EXP02 empieza cuando EXP01 termine de asignar (sección 8.2.6); hasta entonces, la aplicación muestra la cartilla de control.
+
+_Pendiente de completar: capturas de la cuenta regresiva y de la pregunta en el teléfono._
 
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
-_Pendiente de completar._
+La API suma un quinto bounded context, **Experimentation**, con los dos endpoints que necesitan los experimentos:
+
+| Endpoint | Historia | Qué hace | Respuestas |
+|---|---|---|---|
+| `POST /api/v1/events` | TS05 | Registra un evento del plan de seguimiento. El producto se deduce de quien lo envía: la web para el personal, la aplicación móvil para el dueño y la landing para una visita sin sesión. | 202, 400 si el evento no está en el plan, 403 si lo envía otro producto, 401 si la sesión venció |
+| `POST /api/v1/experiments/{key}/assignment` | TS06 | Devuelve la condición de EXP01, EXP02 o EXP03, y la sortea la primera vez. | 200 con `participating` y `condition`, 404 si el experimento no existe |
+
+**Reglas que implementa.**
+
+- **Seudónimo.** Cada evento guarda un hash del identificador de la persona y no su perfil ni su cliente (TS05-E1). Las propiedades no declaradas, como un correo, se descartan (TS05-E3).
+- **Eventos propios de la API.** La API registra `owner_access_created` con la condición de EXP01 y `owner_signed_in` con `firstTime`, que forman el embudo de DBM01. Si registrarlos falla, el alta y el inicio de sesión no se interrumpen.
+- **Sorteo.** La condición es un hash del experimento y de la persona: reparte en mitades sin guardar estado y es independiente entre experimentos. Con 1 000 sujetos simulados, cada condición recibe entre el 45 % y el 55 % (TS06-E2).
+- **Asignación estable.** La asignación se guarda y no cambia, aunque el experimento deje de asignar (TS06-E1).
+- **Sin solapamiento.** Mientras EXP01 asigna, sus participantes no entran a EXP02 (TS06-E3).
+- **Retención.** Los eventos se borran a los 12 meses, al arrancar la API y una vez al día.
+
+Qué experimentos asignan es configuración, no código: la variable `Experimentation__AssigningExperiments` del despliegue. Al publicar esta versión asignan EXP01 y EXP03. Las tablas `usage_events` y `experiment_assignments` llegan con dos migraciones nuevas, que deben aplicarse a producción antes de publicar el código.
+
+Las pruebas unitarias y de integración del contexto cubren cada criterio de TS05 y TS06, y el contrato OpenAPI publica ahora 19 rutas.
 
 #### 8.3.3.6. Team Collaboration Insights
 
@@ -3764,11 +3814,40 @@ _Pendiente de completar._
 
 #### 8.3.4.1. Diseño de Entrevistas
 
-_Pendiente de completar._
+Las entrevistas To-Be validan con usuarios reales las funcionalidades que agregó el sprint 3. Siguen el formato de la sección 6.3.1: sesiones individuales y moderadas de 20 a 30 minutos, sobre los productos en producción, con cuentas y pacientes de demostración, grabadas con consentimiento y pidiendo al participante que piense en voz alta. Participan de 3 a 5 personas por segmento, preferentemente las mismas de la sección 6.3, para comparar su experiencia antes y después.
+
+A diferencia de los experimentos, que miden qué ocurre, las entrevistas explican por qué. Por eso cada participante ve las dos condiciones del experimento que le corresponde, y se le pregunta cuál prefiere y por qué.
+
+**Tareas por segmento.**
+
+| Segmento | Producto | Tarea | Qué se observa | Experimento |
+|---|---|---|---|---|
+| Personal de clínica | Web | Dar acceso a un cliente e imprimir la invitación | Si entiende para qué sirve la tarjeta y si la entregaría | EXP01 |
+| Personal de clínica | Web | Registrar dos atenciones equivalentes, una con plantilla y otra sin ella, cronometradas | Tiempo de cada registro y cuánto edita la plantilla | EXP03 |
+| Dueño | Impresa y móvil | Con la invitación en la mano, descargar la aplicación e ingresar | Si llega a la aplicación sin ayuda | EXP01 |
+| Dueño | Móvil | Decir cuándo toca la próxima vacuna, con y sin la cuenta regresiva | Si responde bien y cuánto tarda | EXP02 |
+| Visitante clínica | Landing | Leer la portada con cada título y decir qué ofrece VetPass | Qué título explica mejor el beneficio para la clínica | EXP05 |
+
+**Preguntas de cierre.**
+
+1. ¿Qué cambio le resultó más útil y por qué?
+2. ¿Hubo algo que le confundiera o le hiciera perder tiempo?
+3. ¿Recomendaría VetPass a otra clínica o a otro dueño? ¿Qué le faltaría para hacerlo?
+
+**Qué se registra.** De cada tarea: si se completó sin ayuda, el tiempo y los errores. Los hallazgos alimentan el análisis de la sección 8.4.1 junto con los resultados de los experimentos.
 
 #### 8.3.4.2. Registro de Entrevistas
 
-_Pendiente de completar._
+_Pendiente de completar por el equipo tras realizar y grabar las entrevistas. Por cada una: nombres y apellidos, edad, distrito, captura del video, enlace en Microsoft Stream con el minuto de inicio y la duración, y un resumen de sus apreciaciones sobre las tareas._
+
+| # | Segmento | Nombres y apellidos | Edad | Distrito | Inicio en el video | Duración | Enlace |
+|---|---|---|---|---|---|---|---|
+| 1 | Personal de clínica | | | | | | |
+| 2 | Personal de clínica | | | | | | |
+| 3 | Personal de clínica | | | | | | |
+| 4 | Dueño de mascota | | | | | | |
+| 5 | Dueño de mascota | | | | | | |
+| 6 | Dueño de mascota | | | | | | |
 
 ## 8.4. Experiment Aftermath & Analysis
 
