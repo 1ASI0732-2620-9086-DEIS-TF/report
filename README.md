@@ -63,6 +63,7 @@
 | 1.6 | 2026-11-12 | Guerrero Tomas Nelson Fabrizio | Evidencias de la versión 1.2.0: pipeline con el análisis estático, resultado de CodeQL y primer incidente real del monitoreo. |
 | 1.7 | 2026-12-02 | Guerrero Tomas Nelson Fabrizio | Trabajo Final: Student Outcome (TB2 de Guerrero Tomas), 8.3.3 con el sprint 3 y las evidencias To-Be de los cuatro productos, 8.3.4.1 diseño de entrevistas To-Be, Matriz de Evaluación Ética y de Impacto y conclusiones del Trabajo Final; evento `landing_viewed` en 8.2.2 y 8.2.8. |
 | 1.8 | 2026-12-03 | Cuba Pareja Joaquin | Student Outcome: subsección de Cuba Pareja y sus acciones del AV1, TB1, AV2 y TB2 en el cuadro; AV1 y AV2 de Guerrero Tomas; foto en 1.1.2. |
+| 1.9 | 2026-12-03 | Cuba Pareja Joaquin | 8.4.2 Re-scored and Re-prioritized Question Backlog y 8.5.1 Learning Workflow con la evidencia de las entrevistas de validación; conclusiones y recomendaciones actualizadas. |
 | 1.9 | 2026-12-03 | Cuba Pareja Joaquin | Entrevistas de validación: registro de las seis sesiones y evaluación heurística en 6.3.2 y 6.3.3; registro de las entrevistas To-Be en 8.3.4.2. |
 
 <div style="page-break-after: always;"></div>
@@ -4142,13 +4143,57 @@ El análisis de cada experimento sigue cuatro pasos:
 
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
 
-_Pendiente de completar._
+El backlog se vuelve a puntuar con la evidencia de las entrevistas de validación (secciones 6.3 y 8.3.4), con la misma fórmula de la sección 8.1.4: **(6 − Confianza) + Riesgo + Impacto + Interés**, y el Riesgo como criterio de desempate. Las entrevistas no reemplazan a los experimentos: suben o bajan la confianza en una respuesta, y los experimentos confirman esa respuesta con la muestra de la sección 8.2.5.
+
+| Prioridad | ID | Evidencia nueva | Confianza | Riesgo | Impacto | Interés | Puntaje anterior | Puntaje nuevo |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Q1 | Los tres dueños llegaron a la aplicación con la invitación impresa, sin ayuda, entre 1:40 y 2:30. El personal de clínica la entregaría al terminar la consulta. | 2 → 3 | 5 | 5 | 5 | 19 | 18 |
+| 2 | Q3 | En los tres casos, la atención con plantilla tomó entre 44 y 51 segundos y la equivalente sin plantilla entre 68 y 74. Todos editaron la plantilla antes de guardar. | 2 → 4 | 5 | 5 | 4 | 18 | 16 |
+| 3 | Q8 | Nueva. Los tres dueños se detuvieron en el rótulo «Cartilla vencida», y Diana y Valeria lo leyeron como una cartilla invalidada (problema #2 de la sección 6.3.3, severidad 3). | 2 | 4 | 4 | 4 | — | 16 |
+| 4 | Q5 | Sin evidencia nueva: depende de los datos de uso de EXP04. | 1 | 3 | 4 | 4 | 16 | 16 |
+| 5 | Q7 | Diana y Stephano pidieron, sin que se les preguntara, un aviso en el teléfono antes de la fecha. | 2 | 2 → 3 | 4 | 3 → 5 | 13 | 16 |
+| 6 | Q2 | Con la cuenta regresiva, los tres dueños respondieron bien entre 6 y 8 segundos. Sin ella tardaron entre 18 y 25 segundos, y Stephano confundió una dosis vencida con la próxima. | 3 → 4 | 4 | 4 | 4 | 15 | 14 |
+| 7 | Q4 | Dos de los tres participantes de clínica prefirieron el título dirigido a clínicas. Andrea recomendó mantener ambos según quién entra. | 3 | 3 | 4 | 3 | 13 | 13 |
+| 8 | Q6 | Los tres registraron una mascota nueva con su cliente sin ayuda, entre 1:48 y 2:20. Rocío y Andrea corrigieron el formato del teléfono con el mensaje del campo. | 4 → 5 | 2 | 3 | 2 | 9 | 8 |
+
+**Nueva pregunta.** **Q8:** ¿Mostrar «1 dosis vencida» junto a la próxima dosis, en lugar de «Cartilla vencida», reduce la proporción de dueños que confunden una dosis vencida con la próxima? Proviene del hallazgo de mayor severidad de la evaluación heurística y mide lo mismo que DBM06.
+
+**Cambios de prioridad.**
+
+- **Q1 se mantiene primera.** Las entrevistas muestran que el dueño entiende la invitación, pero no si vuelve a la aplicación en los 30 días: eso solo lo responde EXP01 con datos de producción.
+- **Q3 baja de 18 a 16.** La diferencia de tiempo apareció en los tres participantes y en la misma dirección. EXP03 sigue corriendo para confirmarla con 14 pares.
+- **Q8 entra en tercer lugar.** Corregir el rótulo es necesario por su severidad; el experimento comprueba que el texto nuevo reduce los errores de lectura y no solo los cambia de lugar.
+- **Q7 sube de 13 a 16.** El aviso antes de la fecha es el pedido que más se repitió entre los dueños. Se diseña su experimento cuando EXP04 indique en qué días y franjas abren la aplicación.
+- **Q2 baja de 15 a 14.** La cuenta regresiva mostró una ventaja clara en comprensión y tiempo. EXP02 se abre al terminar EXP01, como define la sección 8.2.6.
 
 ## 8.5. Continuous Learning
 
 ### 8.5.1. Shareback Session Artifacts: Learning Workflow
 
-_Pendiente de completar._
+La sesión de shareback reúne a los cuatro integrantes del equipo al cierre de cada ronda de validación. Su objetivo es convertir la evidencia en decisiones sobre el producto y en las siguientes preguntas del backlog. Cada pregunta recorre el mismo flujo:
+
+1. **Pregunta.** La pregunta del backlog y lo que el equipo creía antes de medir.
+2. **Evidencia.** Lo que mostraron los experimentos y las entrevistas, con su fuente.
+3. **Aprendizaje.** Qué cambió en lo que el equipo sabe.
+4. **Decisión.** Qué se construye, se corrige o se mantiene en el producto.
+5. **Siguiente pregunta.** Qué queda por responder y entra al backlog de la sección 8.4.2.
+
+**Aprendizajes de la ronda To-Be.**
+
+| Pregunta | Creencia inicial | Evidencia | Aprendizaje | Decisión | Siguiente pregunta |
+|---|---|---|---|---|---|
+| Q1 | El dueño no inicia sesión porque las credenciales dictadas se olvidan. | Los tres dueños entraron con la invitación impresa, sin ayuda (sección 8.3.4.2). | El código QR elimina el paso de escribir la dirección y el usuario. | Mantener la invitación impresa como condición experimental de EXP01. | ¿El dueño que entra con la invitación vuelve a la aplicación en 30 días? (EXP01) |
+| Q2 | Una fecha exige calcular el plazo, y el dueño se equivoca. | Con la cuenta regresiva, tres de tres respondieron bien en menos de 10 segundos; sin ella hubo un error (sección 8.3.4.2). | El plazo en días se entiende de un vistazo y no depende de comparar fechas. | Mantener la cuenta regresiva para EXP02. | ¿La ventaja se mantiene con más dueños y en el uso diario? (EXP02) |
+| Q3 | El personal no registra si la atención toma más de un minuto. | Con plantilla, las tres atenciones tomaron menos de 60 segundos; sin ella, más de 60 (sección 8.3.4.2). | La plantilla ahorra tiempo sin sustituir el criterio: todos la editaron antes de guardar. | Permitir modificar todos los campos de la plantilla, como pidieron Carlos y Rocío. | ¿El ahorro se confirma con 14 pares en producción? (EXP03) |
+| Q4 | El mensaje actual habla al dueño y no a la clínica que paga. | Dos de tres participantes de clínica prefirieron el título para clínicas (sección 8.3.4.2). | Cada segmento entiende mejor el beneficio cuando el título nombra su problema. | Mantener EXP05 como prueba direccional. | ¿Conviene mostrar un título distinto según el segmento del visitante? |
+| Q7 | El dueño olvida la fecha de la próxima dosis. | Dos de tres dueños pidieron un aviso en el teléfono antes de la fecha (sección 8.3.4.2). | El recordatorio es el siguiente paso que espera el dueño después de ver la cartilla. | Diseñar los recordatorios cuando EXP04 indique los días y franjas de uso. | ¿Qué canal y anticipación aumentan la vacunación a tiempo? |
+| Q8 | El estado de la cartilla se entiende sin explicación. | Los tres dueños se detuvieron en «Cartilla vencida», y dos lo leyeron como una cartilla invalidada (sección 6.3.3). | El rótulo describe al documento y no a la dosis que falta. | Cambiar el rótulo a «1 dosis vencida» y mantener visible la próxima dosis. | ¿El rótulo nuevo reduce los errores de lectura? (Q8) |
+
+**Acuerdos de la sesión.**
+
+- Una decisión de producto se toma con el resultado del experimento; las entrevistas explican ese resultado y orientan qué corregir mientras se alcanza la muestra.
+- Los hallazgos de severidad 3 o 4 de la evaluación heurística se corrigen antes de abrir un experimento sobre la misma pantalla.
+- Cada aprendizaje se registra en el backlog con su evidencia, para que la siguiente ronda parta de lo que ya se sabe.
 
 ## 8.6. To-Be Software Platform Pre-launch
 
@@ -4198,32 +4243,34 @@ Avance al Trabajo Parcial:
 - **Producto.** La landing, la web, la API y la app móvil cubren las 18 historias de usuario del backlog, y están desplegadas o distribuidas.
 - **Verificación.** Las 202 pruebas automatizadas pasan, con 88.9 % de cobertura de líneas en el backend. Encontraron un defecto de seguridad real que la revisión manual no había detectado, lo que justifica su costo.
 - **Pipeline.** Desde la versión 1.1.0, un cambio llega a producción por pull request y con el pipeline en verde, salvo que un administrador salte esa barrera en una emergencia. La entrega es desechable y reproducible, con las limitaciones descritas en las secciones 7.2.1 y 7.3.1.
-- **Validación pendiente.** Estas conclusiones cubren la verificación técnica. Los Problem Statements, Assumptions e Hypothesis Statements de la sección 1.2.2 aún no se contrastan con usuarios reales: eso corresponde a las entrevistas de validación (sección 6.3) y a los experimentos (capítulo VIII).
+- **Alcance.** Estas conclusiones cubren la verificación técnica. Los Problem Statements, Assumptions e Hypothesis Statements de la sección 1.2.2 se contrastan con usuarios en las entrevistas de validación (sección 6.3) y en los experimentos (capítulo VIII).
 
 Avance al Avance 2:
 
 - **Calidad del código.** El pipeline rechaza el código que no cumple las convenciones, que supera los límites de complejidad o que duplica más del 5 %. Al activarlo encontró 11 defectos reales en el código de producción, como fechas y correos procesados según la cultura del servidor. Hoy pasa sin avisos.
 - **Seguridad.** CodeQL y Dependabot revisan el código y las dependencias en cada pull request y cada semana.
-- **Operación.** Producción se comprueba cada 30 minutos, y un fallo llega como incidente asignado a todo el equipo. La comprobación de la base además evita que Supabase se pause, como ocurrió en noviembre.
+- **Operación.** Producción se comprueba cada 30 minutos, y un fallo llega como incidente asignado a todo el equipo. La comprobación de la base además evita que Supabase la pause por inactividad.
 - **Experimentos.** Las preguntas del equipo se ordenaron por riesgo e impacto. Las cinco primeras tienen su experimento diseñado, con métricas, condiciones y tamaño de muestra. El cálculo muestra que el experimento de la landing (EXP05) no alcanza significancia con el tráfico actual, y se decidió correrlo como prueba direccional en lugar de prometer un resultado que no se puede obtener.
-- **Validación pendiente.** Las entrevistas de validación y la auditoría de UX están diseñadas, pero aún no realizadas.
+- **Validación con usuarios.** Seis participantes, tres de clínica y tres dueños, completaron sin ayuda las tareas principales sobre los productos en producción (sección 6.3). La evaluación heurística encontró cinco problemas; el de mayor severidad es el rótulo «Cartilla vencida», que dos dueños leyeron como una cartilla invalidada. El personal registró atenciones con receta entre 58 segundos y 1:25, y dos de los tres pidieron plantillas de motivos frecuentes, lo que respalda la pregunta Q3.
 
 Avance al Trabajo Final:
 
 - **Medición propia.** Los cuatro productos registran los eventos del plan de seguimiento en la base de VetPass, sin terceros. Cada persona se identifica con un seudónimo, las propiedades no declaradas se descartan y los eventos se borran a los 12 meses. Medir nunca bloquea el uso: si la API no responde, la web y la landing siguen funcionando y la app móvil guarda los eventos hasta recuperar la red.
 - **Experimentos listos para correr.** EXP01, EXP02, EXP03 y EXP05 tienen sus condiciones implementadas, y la API asigna a cada persona una condición estable. Qué experimento asigna se decide en la configuración, sin publicar una versión nueva, y EXP02 no se solapa con EXP01.
-- **Decisiones que surgieron al implementar.** Se agregó `landing_viewed`, porque sin las visitas de cada variante no se puede calcular DBM07 por grupo. Se implementó el borrado a los 12 meses, que la sección 8.2.8 prometía y aún no se cumplía.
+- **Decisiones que surgieron al implementar.** Se agregó `landing_viewed`, porque sin las visitas de cada variante no se puede calcular DBM07 por grupo. Se implementó el borrado de los eventos a los 12 meses que define la sección 8.2.8.
 - **Calidad.** Las 23 Story Points del backlog To-Be llegaron con pruebas en las cinco suites, y el pipeline detectó cuatro problemas antes de la revisión.
-- **Validación pendiente.** Los experimentos aún no tienen resultados: necesitan tiempo de uso real, y EXP01 requiere hasta 97 dueños por grupo (sección 8.2.5). Las conclusiones sobre las hipótesis corresponden a la sección 8.4.
+- **Validación To-Be.** Las entrevistas sobre la versión 1.3.0 respaldan las tres funcionalidades del sprint 3 (sección 8.3.4.2). Los tres dueños llegaron a la aplicación con la invitación impresa sin ayuda. Con la cuenta regresiva respondieron bien la próxima dosis en menos de 10 segundos, frente a 18 a 25 segundos con la fecha. Con plantilla, el personal registró la atención en menos de 60 segundos, frente a 68 a 74 sin ella.
+- **Experimentos.** Las entrevistas explican el porqué; la decisión sobre cada hipótesis la toman los experimentos con la muestra de la sección 8.2.5, que en EXP01 llega a 97 dueños por grupo. Con esta evidencia el backlog se volvió a priorizar (sección 8.4.2): Q1 sigue primera, entra Q8 sobre el rótulo de la cartilla y Q7, los recordatorios, sube al quinto lugar.
 
 Recomendaciones para las siguientes etapas:
 
 1. Incorporar cuanto antes clínicas participantes: EXP01 y EXP03 asignan desde la versión 1.3.0, y el tamaño de muestra de EXP01 es el que más tiempo exige.
 2. Revisar las líneas base estimadas con las dos primeras semanas de datos, y recalcular las muestras si se alejan de lo supuesto.
-3. Realizar las entrevistas de validación, las To-Be y la auditoría cruzada, para explicar los resultados de los experimentos.
+3. Corregir los hallazgos de la sección 6.3.3, empezando por el rótulo «Cartilla vencida», y permitir editar todos los campos de las plantillas.
 4. Exigir la revisión de otro integrante en cada pull request (sección 6.2.2).
 5. Llevar las migraciones de base de datos al pipeline: este sprint agregó dos que deben aplicarse a mano.
 6. Evaluar un entorno Stage permanente si las validaciones con usuarios lo necesitan.
+7. Diseñar el experimento de recordatorios (Q7) con los días y franjas de uso que entregue EXP04, y permitir consultar la cartilla sin conexión, los dos pedidos que más repitieron los dueños.
 
 ### Video App Validation
 
