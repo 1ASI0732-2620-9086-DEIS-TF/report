@@ -3776,7 +3776,17 @@ Las cuatro ramas terminaron con el pipeline completo en verde, incluidas las pru
 
 **Software Deployment Evidence for Sprint Review**
 
-_Pendiente de completar: las cuatro PR esperan la revisión y la fusión a `develop`. La versión 1.3.0 se publicará con el flujo de release de la sección 7.3, después de aplicar las dos migraciones nuevas a producción y de agregar la landing a los orígenes permitidos de la API._
+La versión 1.3.0 se publicó el 3 de diciembre de 2026 con el flujo de release de la sección 7.3:
+
+1. Las PR [#31](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/31) a [#34](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/34) se fusionaron en `develop`, y el pipeline volvió a pasar con las cuatro juntas.
+2. Antes de publicar se aplicaron las dos migraciones a producción, y se agregó la landing a `Cors__AllowedOrigins` de la API.
+3. La rama `release/1.3.0` subió la versión de la app móvil a `1.3.0+5`. Su PR hacia `main` ([#35](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/35)) pasó el pipeline completo, incluidas las pruebas de sistema en el emulador. La etiqueta `v1.3.0-rc.1` publicó el APK como pre-release.
+4. Al fusionar a `main`, Vercel desplegó la API, la web y la landing, y `post-deploy.yml` comprobó los tres productos en verde.
+5. La etiqueta `v1.3.0` publicó el APK definitivo. El código QR de la invitación de US19 apunta a esa descarga.
+
+Tras el despliegue se comprobó en producción que la API rechaza un evento fuera del plan con 400, que la base responde y que la API admite peticiones desde la landing y no desde otros orígenes. Desde entonces EXP01 y EXP03 asignan condiciones y EXP05 corre en la landing.
+
+_Pendiente de completar: capturas del panel de despliegues de Vercel y de la release `v1.3.0` en GitHub._
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
@@ -3840,7 +3850,7 @@ La API suma un quinto bounded context, **Experimentation**, con los dos endpoint
 - **Sin solapamiento.** Mientras EXP01 asigna, sus participantes no entran a EXP02 (TS06-E3).
 - **Retención.** Los eventos se borran a los 12 meses, al arrancar la API y una vez al día.
 
-Qué experimentos asignan es configuración, no código: la variable `Experimentation__AssigningExperiments` del despliegue. Al publicar esta versión asignan EXP01 y EXP03. Las tablas `usage_events` y `experiment_assignments` llegan con dos migraciones nuevas, que deben aplicarse a producción antes de publicar el código.
+Qué experimentos asignan es configuración, no código: la variable `Experimentation__AssigningExperiments` del despliegue. Desde la versión 1.3.0 asignan EXP01 y EXP03. Las tablas `usage_events` y `experiment_assignments` llegan con dos migraciones nuevas, que deben aplicarse a producción antes de publicar el código.
 
 Las pruebas unitarias y de integración del contexto cubren cada criterio de TS05 y TS06, y el contrato OpenAPI publica ahora 19 rutas.
 
@@ -3850,10 +3860,10 @@ El sprint 3 se organizó en cuatro ramas `feature/**`, una por producto, cada un
 
 | Pull request | Rama | Historias | Commits propios | Líneas añadidas | Estado |
 |---|---|---|---|---|---|
-| [#31](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/31) | `feature/experiment-tracking` | TS05, TS06 | 7 | 3 255 | Abierta, CI en verde |
-| [#32](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/32) | `feature/owner-invitation-and-visit-templates` | US19, US22 | 2 | 833 | Abierta, CI en verde |
-| [#33](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/33) | `feature/mobile-experiments` | US24, US20, US21 | 1 | 585 | Abierta, CI en verde |
-| [#34](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/34) | `feature/landing-experiment` | US23 | 4 | 128 | Abierta, CI en verde |
+| [#31](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/31) | `feature/experiment-tracking` | TS05, TS06 | 7 | 3 255 | Fusionada |
+| [#32](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/32) | `feature/owner-invitation-and-visit-templates` | US19, US22 | 2 | 833 | Fusionada |
+| [#33](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/33) | `feature/mobile-experiments` | US24, US20, US21 | 1 | 585 | Fusionada |
+| [#34](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/34) | `feature/landing-experiment` | US23 | 4 | 128 | Fusionada |
 
 Las líneas de cada rama se cuentan desde la rama de la API. Las de la API incluyen 1 614 de las dos migraciones y de la instantánea del modelo, generadas por Entity Framework Core.
 
@@ -3866,7 +3876,7 @@ Las líneas de cada rama se cuentan desde la rama de la API. Las de la API inclu
 
 Ninguno llegó a `develop`.
 
-**Uso de IA.** Como en los sprints anteriores (sección 5.1.1), el desarrollo se hizo con un asistente de IA. Cada cambio pasó por el mismo pipeline y queda sujeto a la revisión de otro integrante en su pull request (sección 6.2.2).
+**Uso de IA.** Como en los sprints anteriores (sección 5.1.1), el desarrollo se hizo con un asistente de IA. Cada cambio pasó por el mismo pipeline. Las cuatro PR se fusionaron sin la revisión de otro integrante que pide la sección 6.2.2: es la mejora pendiente más importante del proceso.
 
 _Pendiente de completar: aporte de cada integrante del equipo y capturas de las Insights de GitHub (contribuidores, actividad de commits y frecuencia de código) tras la fusión del sprint._
 
@@ -3949,7 +3959,7 @@ La matriz evalúa las decisiones del ciclo de vida de VetPass frente a los princ
 | Privacidad de clientes y dueños (ACM/IEEE 1 y 3) | Solo la API accede a la base; cada clínica ve solo sus datos y cada dueño, solo los suyos. | Pruebas de aislamiento por clínica y por dueño en el pipeline (sección 6.1). | Una regresión que vuelva a abrir el acceso entre clínicas, como el defecto corregido con el hotfix 1.0.2. | La prueba que lo detectó corre en cada pull request. |
 | Experimentos con personas (ACM/IEEE 1) | Ninguna condición oculta información clínica ni retrasa un aviso: el control de EXP02 sigue mostrando la fecha y las plantillas de EXP03 se editan por completo. | Reglas de la sección 8.2.6 e historias US20 y US22. | Que un dueño no sepa que participa en una comparación. | La política de privacidad de la landing explica la medición y para qué sirve. |
 | Datos mínimos (ACM/IEEE 3) | Los eventos llevan un seudónimo, la clínica, la fecha y las propiedades del plan; la API descarta cualquier otra propiedad. | TS05-E3, probado con un correo enviado como propiedad, y borrado de los eventos a los 12 meses. | El seudónimo se puede recalcular con acceso a la base: es seudonimización, no anonimización. | Se declara así en la sección 8.2.8; el acceso a la base queda limitado a la API. |
-| Calidad del producto (ACM/IEEE 3) | Ningún cambio llega a producción sin el pipeline en verde. | 215 pruebas del backend, pruebas E2E, análisis estático y monitoreo (capítulos VI y VII). | Las migraciones de base de datos aún se aplican a mano. | Llevar las migraciones al pipeline (recomendación de las conclusiones). |
+| Calidad del producto (ACM/IEEE 3) | Ningún cambio llega a producción sin el pipeline en verde. | 216 pruebas del backend, pruebas E2E, análisis estático y monitoreo (capítulos VI y VII). | Las migraciones de base de datos aún se aplican a mano. | Llevar las migraciones al pipeline (recomendación de las conclusiones). |
 | Juicio y transparencia (ACM/IEEE 4 y 6) | El informe solo describe lo que el pipeline hace, y declara el uso de un asistente de IA en el desarrollo. | Secciones 5.1.1 y 5.2.8, y registro de versiones del informe. | Atribuir al equipo trabajo que hizo la herramienta. | Cada integrante revisa y defiende lo que entrega, y el uso de IA queda declarado. |
 | Credenciales (CIP, deber de lealtad con el cliente) | Las contraseñas temporales no se guardan en ningún sitio legible, y la invitación impresa no incluye la contraseña. | US05, US18 y US19-E2. | Que la contraseña temporal quede anotada en un papel. | La aplicación obliga a reemplazarla por una propia en el primer ingreso (US17). |
 
@@ -3993,7 +4003,7 @@ Avance al Trabajo Final:
 
 Recomendaciones para las siguientes etapas:
 
-1. Publicar la versión 1.3.0 y abrir EXP01 y EXP03 en las clínicas participantes cuanto antes: el tamaño de muestra de EXP01 es el que más tiempo exige.
+1. Incorporar cuanto antes clínicas participantes: EXP01 y EXP03 asignan desde la versión 1.3.0, y el tamaño de muestra de EXP01 es el que más tiempo exige.
 2. Revisar las líneas base estimadas con las dos primeras semanas de datos, y recalcular las muestras si se alejan de lo supuesto.
 3. Realizar las entrevistas de validación, las To-Be y la auditoría cruzada, para explicar los resultados de los experimentos.
 4. Exigir la revisión de otro integrante en cada pull request (sección 6.2.2).
