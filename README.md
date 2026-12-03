@@ -3923,7 +3923,32 @@ _Pendiente de completar por el equipo tras realizar y grabar las entrevistas. Po
 
 ### 8.4.1. Analysis and Interpretation of Results
 
-_Pendiente de completar._
+**Procedimiento.** Los resultados se obtienen con las consultas de `docs/metricas-experimentos.sql` del repositorio del producto: una por métrica, que se ejecuta en el SQL Editor de Supabase y solo lee. Antes de cada análisis se cambia el período en su bloque `params`. Las consultas excluyen la clínica de demostración, y las pruebas de integración las ejecutan contra datos conocidos en cada pull request, de modo que un cambio del esquema que las rompa detiene el pipeline.
+
+El análisis de cada experimento sigue cuatro pasos:
+
+1. **Calidad de la asignación.** La consulta `BALANCE` compara cuántos sujetos recibió cada condición. Un chi² mayor que 3,84 indica un sorteo desequilibrado, y entonces los resultados no se interpretan hasta encontrar la causa.
+2. **Medida principal.** Se usa la prueba que fijó la sección 8.2.5: dos proporciones (z) para EXP01, EXP02 y EXP05, y medias pareadas (t) para EXP03. Con α = 0,05 bilateral se rechaza la hipótesis nula si |z| > 1,96; en EXP03, si |t| supera el valor crítico de la t de Student con los grados de libertad de la muestra (2,16 con 14 pares).
+3. **Medidas de control.** Una mejora se adopta solo si su medida de control no empeora (sección 8.2.3): por ejemplo, que las plantillas de EXP03 no aumenten las atenciones incompletas (DBM12).
+4. **Tamaño alcanzado.** Si la muestra no llegó al tamaño de la sección 8.2.5, el resultado se informa como direccional y no se toma la decisión. Así se hará siempre con EXP05.
+
+**Resultados.** _Pendiente de completar con los datos de producción. La versión 1.3.0, que empezó a asignar EXP01 y EXP03 y a medir EXP05, se publicó el 3 de diciembre de 2026._
+
+| Experimento | Métrica | Control | Experimental | Diferencia | Estadístico | Muestra / necesaria | Decisión |
+|---|---|---|---|---|---|---|---|
+| EXP01 | DBM01 Activación en 30 días | | | | z = | / 97 por grupo | |
+| EXP02 | DBM06 Comprensión de la próxima dosis | | | | z = | / 49 por grupo | |
+| EXP03 | DBM05 Tiempo de registro (mediana, s) | | | | t = | / 14 pares | |
+| EXP05 | DBM07 Clic en la demostración | | | | z = (direccional) | / 1 863 por grupo | |
+
+| Experimento | Medida de control | Control | Experimental | ¿Empeoró? |
+|---|---|---|---|---|
+| EXP01 | DBM10 Tiempo para dar acceso (mediana, s) | | | |
+| EXP02 | DBM11 Historiales por apertura | | | |
+| EXP03 | DBM12 Atenciones incompletas | | | |
+| EXP05 | DBM13 Rebote de la portada (Vercel Web Analytics) | | | |
+
+**EXP04 (exploratorio).** _Pendiente: aperturas de la aplicación por día de la semana y franja horaria (consulta `EXP04`), y su interpretación para decidir si construir los recordatorios (Q7)._
 
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
 
