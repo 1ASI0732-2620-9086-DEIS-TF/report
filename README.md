@@ -2662,10 +2662,14 @@ Contenido sugerido:
 
 | Elemento | Valor |
 |---|---|
-| Captura del video | _Pendiente de completar._ |
+| Captura del video | Figura 5.23 |
 | URL en OneDrive | _Pendiente de completar._ |
 | URL en YouTube (para la landing) | _Pendiente de completar._ |
 | Duración | _Pendiente de completar._ |
+
+![Captura del video About-the-Product](./img/cap%205/5.3-video-about-the-product.png)
+
+*Figura 5.23. Captura del video About-the-Product.*
 
 <div style="page-break-after: always;"></div>
 
