@@ -63,9 +63,10 @@
 | 1.6 | 2026-11-12 | Guerrero Tomas Nelson Fabrizio | Evidencias de la versión 1.2.0: pipeline con el análisis estático, resultado de CodeQL y primer incidente real del monitoreo. |
 | 1.7 | 2026-12-02 | Guerrero Tomas Nelson Fabrizio | Trabajo Final: Student Outcome (TB2 de Guerrero Tomas), 8.3.3 con el sprint 3 y las evidencias To-Be de los cuatro productos, 8.3.4.1 diseño de entrevistas To-Be, Matriz de Evaluación Ética y de Impacto y conclusiones del Trabajo Final; evento `landing_viewed` en 8.2.2 y 8.2.8. |
 | 1.8 | 2026-12-03 | Cuba Pareja Joaquin | Student Outcome: subsección de Cuba Pareja y sus acciones del AV1, TB1, AV2 y TB2 en el cuadro; AV1 y AV2 de Guerrero Tomas; foto en 1.1.2. |
-| 1.9 | 2026-12-03 | Cuba Pareja Joaquin | 8.4.2 Re-scored and Re-prioritized Question Backlog y 8.5.1 Learning Workflow con la evidencia de las entrevistas de validación; conclusiones y recomendaciones actualizadas. |
-| 1.10 | 2026-12-03 | Cuba Pareja Joaquin | 5.1.1: GitHub Issues y Pull Requests para la gestión del proyecto, GitHub Actions y Dependabot, y las herramientas de pruebas y análisis de la web y la app móvil. |
 | 1.9 | 2026-12-03 | Cuba Pareja Joaquin | Entrevistas de validación: registro de las seis sesiones y evaluación heurística en 6.3.2 y 6.3.3; registro de las entrevistas To-Be en 8.3.4.2. |
+| 1.10 | 2026-12-03 | Cuba Pareja Joaquin | 8.4.2 Re-scored and Re-prioritized Question Backlog y 8.5.1 Learning Workflow con la evidencia de las entrevistas de validación; conclusiones y recomendaciones actualizadas. |
+| 1.11 | 2026-12-03 | Cuba Pareja Joaquin | 5.1.1: GitHub Issues y Pull Requests para la gestión del proyecto, GitHub Actions y Dependabot, y las herramientas de pruebas y análisis de la web y la app móvil. |
+| 1.12 | 2026-12-03 | Cuba Pareja Joaquin | 6.4 Auditoría de Experiencias de Usuario: auditoría cruzada con Max Startup, informe recibido en formato Anexo D y resumen de las modificaciones del sprint 3. |
 
 <div style="page-break-after: always;"></div>
 
@@ -3136,39 +3137,306 @@ La evaluación sigue el formato del Anexo D del enunciado, con las heurísticas 
 
 ## 6.4. Auditoría de Experiencias de Usuario
 
-La auditoría es cruzada: PawCode Studio evalúa el producto de otro equipo del curso y otro equipo evalúa VetPass, con el formato de la sección 6.3.3.
+La auditoría se hizo con el mismo equipo en ambos sentidos: PawCode Studio evaluó MAX y Max Startup evaluó VetPass. Las dos evaluaciones siguen el formato del Anexo D y las heurísticas de la sección 6.3.3.
 
 ### 6.4.1. Auditoría realizada
 
 #### 6.4.1.1. Información del grupo auditado
 
-_Pendiente de completar por el equipo: nombre del grupo y del producto auditado, segmento objetivo y URL de sus aplicaciones._
+El grupo auditado es **Max Startup**, que desarrolla **MAX**, una plataforma de gestión clínica para médicos y de consulta de información para pacientes. La auditoría cubrió la landing académica, el acceso público de MAX Web, la agenda y la configuración de escritorio.
+
+| | |
+|---|---|
+| Grupo | Max Startup |
+| Integrantes | Landauri Preciado, Stephano Mayrson; Ojanama Abanto, Johnny Alexander; Espinoza Quijandria, Oscar Leonardo |
+| Segmentos | Personal médico y pacientes |
+| Landing | https://1asi0732-2620-9086.github.io/LANDING-PAGE/ |
+| Aplicación web | https://max-dev-front.pages.dev/auth |
+| Alcance | Landing, acceso público, agenda y configuración de escritorio |
 
 #### 6.4.1.2. Cronograma de auditoría realizada
 
-_Pendiente de completar por el equipo: fecha, hora, lugar o canal y participantes de cada sesión._
+| Actividad | Fecha | Hora | Canal | Participantes |
+|---|---|---|---|---|
+| Recorrido exploratorio de la landing y el acceso público | 03/12/2026 | 18:06–18:08 | Chromium con Playwright | Joaquin Cuba y Nelson Guerrero, de PawCode Studio |
+| Inspección de agenda, configuración y API | 03/12/2026 | 18:10–19:00 | Revisión local del código | Joaquin Cuba y Nelson Guerrero |
+| Entrega del informe | 03/12/2026 | 19:00–19:30 | Google Meet | Joaquin Cuba y Nelson Guerrero; un integrante de Max Startup |
 
 #### 6.4.1.3. Contenido de auditoría realizada
 
-_Pendiente de completar por el equipo: tareas evaluadas, tabla resumen y detalle de cada problema, con el formato de la sección 6.3.3._
+| | |
+|---|---|
+| Carrera | Ingeniería de Software |
+| Curso | Diseño de Experimentos de Ingeniería de Software |
+| NRC | 9086 |
+| Profesores | Todos |
+| Auditor | PawCode Studio |
+| Clientes | Personal médico y pacientes como perfiles de referencia; revisión sin participantes externos |
+| Sitio o app a evaluar | MAX: landing académica, acceso público web, agenda y configuración de escritorio |
+
+**Tareas evaluadas.**
+
+1. Entrar desde «Soy paciente» y llegar al registro.
+2. Eliminar una cita desde la agenda.
+3. Abrir los enlaces legales del pie de la landing.
+4. Seguir el enlace «Contacto».
+5. Mostrar y ocultar la contraseña con el teclado.
+6. Activar el interruptor de notificaciones con tecnología asistiva.
+7. Leer el estado operativo en Configuración.
+
+**Tareas no incluidas en esta versión:** autenticación con credenciales reales, modificación de datos clínicos, eliminación de citas en producción, aplicación móvil y pagos.
+
+**Escala de severidad.**
+
+| Nivel | Descripción |
+|---|---|
+| 1 | Problema superficial: el usuario lo supera con facilidad o ocurre muy pocas veces. Se corrige si hay tiempo. |
+| 2 | Problema menor: ocurre con más frecuencia o cuesta un poco más superarlo. Prioridad baja para la siguiente versión. |
+| 3 | Problema mayor: ocurre con frecuencia o el usuario no logra resolverlo. Prioridad alta. |
+| 4 | Problema muy grave: impide continuar. Debe corregirse antes del lanzamiento. |
+
+**Tabla resumen.**
+
+| # | Problema | Escala de severidad | Heurística o principio violado |
+|---|---|---|---|
+| 1 | El acceso para pacientes termina en el registro médico | 3 | Information Architecture: Coherencia entre enlace y destino |
+| 2 | La eliminación de una cita se solicita sin confirmación | 3 | Usability: Prevención de errores |
+| 3 | Los enlaces legales de la landing apuntan a un marcador | 2 | Information Architecture: Encontrabilidad |
+| 4 | El enlace Contacto desemboca en un bloque de acceso | 2 | Information Architecture: Correspondencia del rótulo con el contenido |
+| 5 | El botón de visibilidad de contraseña mantiene el mismo nombre accesible | 2 | Diseño inclusivo: Nombre y estado de los controles |
+| 6 | El interruptor de notificaciones carece de nombre accesible asociado | 2 | Diseño inclusivo: Etiquetado de formularios |
+| 7 | Configuración presenta un estado operativo fijo | 2 | Usability: Visibilidad del estado del sistema |
+
+**PROBLEMA #1: El acceso para pacientes termina en el registro médico**
+
+**Severidad:** 3
+
+**Heurística violada:** Information Architecture — Coherencia entre enlace y destino.
+
+**Problema:** Al abrir «Para pacientes» y activar «Soy paciente», MAX dirige a `/auth`. Al elegir «Crear una», el formulario muestra «Registro interno para el médico». La persona que busca consultar su información llega a un formulario dirigido a otro perfil.
+
+![Problema 1: opción para pacientes](./img/cap%206/6.4.1-problema-1-landing-pacientes.png)
+
+*Figura 6.9. Opción «Soy paciente» en la landing de MAX.*
+
+![Problema 1: registro médico](./img/cap%206/6.4.1-problema-1-registro-medico.png)
+
+*Figura 6.10. Registro médico al seguir el recorrido iniciado desde «Soy paciente».*
+
+**Recomendación:** Identificar los destinos por rol antes de que el visitante avance. Si el acceso para pacientes no está disponible en ese canal, explicar qué puede hacer y ofrecer únicamente rutas disponibles.
+
+**PROBLEMA #2: La eliminación de una cita se solicita sin confirmación**
+
+**Severidad:** 3
+
+**Heurística violada:** Usability — Prevención de errores.
+
+**Problema:** El botón de agenda llama directamente a `deleteCita(cita)`. La fachada solicita la baja y el servicio de la API desvincula las consultas asociadas antes de eliminar la cita. La acción tiene consecuencias sobre el registro desde un solo clic. La evaluación se hizo por código, sin eliminar citas en producción.
+
+**Evidencia:** `src/app/features/consultas/consultas.component.html:465`, `src/app/contexts/consultas/agenda/application/agenda.facade.ts:217` y `contexts/citas/application/CitaService.java:54–74`.
+
+**Recomendación:** Mostrar una confirmación con la fecha, la hora y el efecto sobre las consultas asociadas. Permitir cancelar antes de emitir la solicitud y verificar ambos casos con registros sintéticos.
+
+**PROBLEMA #3: Los enlaces legales de la landing apuntan a un marcador**
+
+**Severidad:** 2
+
+**Heurística violada:** Information Architecture — Encontrabilidad.
+
+**Problema:** En el pie de página, «Términos del Servicio», «Política de Privacidad», «Privacidad» y «Condiciones» tienen como destino `#`. El visitante encuentra el nombre del documento, pero el enlace permanece en la landing.
+
+![Problema 3: enlaces legales](./img/cap%206/6.4.1-problema-3-enlaces-legales.png)
+
+*Figura 6.11. Enlaces legales visibles en el pie de página; sus destinos se verificaron en el DOM.*
+
+**Recomendación:** Vincular cada enlace al documento correspondiente y verificar que su destino se abra desde el pie con teclado y ratón.
+
+**PROBLEMA #4: El enlace Contacto desemboca en un bloque de acceso**
+
+**Severidad:** 2
+
+**Heurística violada:** Information Architecture — Correspondencia del rótulo con el contenido.
+
+**Problema:** «Contacto» desplaza al ancla `#contacto`. El bloque ofrece «Comenzar con MAX», que dirige a la autenticación. La sección no proporciona un canal para que el visitante plantee una consulta.
+
+![Problema 4: sección de contacto](./img/cap%206/6.4.1-problema-4-contacto.png)
+
+*Figura 6.12. Destino de «Contacto» en la landing de MAX.*
+
+**Recomendación:** Mostrar un canal de atención del equipo en ese destino. Si se conserva únicamente el acceso al producto, usar un rótulo que anticipe la acción.
+
+**PROBLEMA #5: El botón de visibilidad de contraseña mantiene el mismo nombre accesible**
+
+**Severidad:** 2
+
+**Heurística violada:** Diseño inclusivo — Nombre y estado de los controles.
+
+**Problema:** El botón cambia el campo de `password` a `text`, pero su nombre accesible permanece como «Contraseña» en ambos estados. El atributo `aria-pressed` está ausente. El icono permite inferir la acción visualmente, mientras que el nombre que recibe la tecnología asistiva no indica la acción ni su estado.
+
+**Recomendación:** Exponer «Mostrar contraseña» y «Ocultar contraseña» según el estado, y comprobar el nombre anunciado tras activar el control desde el teclado.
+
+**PROBLEMA #6: El interruptor de notificaciones carece de nombre accesible asociado**
+
+**Severidad:** 2
+
+**Heurística violada:** Diseño inclusivo — Etiquetado de formularios.
+
+**Problema:** La palabra «Notificaciones» aparece fuera del elemento `label` del interruptor. El `input` está dentro de un `label` que contiene un elemento decorativo vacío. El texto visible y el control no están asociados.
+
+**Evidencia:** `src/app/features/configuracion/configuracion.component.html:83–93`.
+
+**Recomendación:** Asociar el texto visible al control con `label` y `for`, o con `aria-labelledby`. Confirmar que el control se anuncie como «Notificaciones» e indique su estado.
+
+**PROBLEMA #7: Configuración presenta un estado operativo fijo**
+
+**Severidad:** 2
+
+**Heurística violada:** Usability — Visibilidad del estado del sistema.
+
+**Problema:** La tarjeta de sistema muestra «Operativo» mediante un valor fijo del componente. La presentación puede interpretarse como una comprobación de salud, aunque ese rótulo provenga de una constante.
+
+**Evidencia:** `src/app/features/configuracion/configuracion.component.ts:21` y `configuracion.component.html:107–108`.
+
+**Recomendación:** Sustituir el literal por una lectura verificable que indique cuándo se obtuvo. Si no existe una comprobación, presentar únicamente la información estática de la versión.
 
 ### 6.4.2. Auditoría recibida
 
+Max Startup evaluó VetPass sobre la versión 1.2.0 desplegada en producción. La sesión cubrió los dos segmentos del producto y se documentó con el mismo formato del Anexo D.
+
 #### 6.4.2.1. Información del grupo auditor
 
-_Pendiente de completar por el equipo: nombre del grupo auditor y sus integrantes._
+| | |
+|---|---|
+| Grupo | Max Startup |
+| Integrantes | Landauri Preciado, Stephano Mayrson; Ojanama Abanto, Johnny Alexander; Espinoza Quijandria, Oscar Leonardo |
+| Producto que desarrolla | MAX |
 
 #### 6.4.2.2. Cronograma de auditoría recibida
 
-_Pendiente de completar por el equipo: fecha, hora, lugar o canal y participantes de cada sesión._
+| Sesión | Fecha | Hora | Canal | Participantes |
+|---|---|---|---|---|
+| Preparación y recorrido guiado | 24/11/2026 | 17:00–17:40 | Google Meet | Dos integrantes de Max Startup; Joaquin Cuba y Nelson Guerrero, de PawCode Studio |
+| Sesión 1, personal de clínica | 25/11/2026 | 15:00–16:10 | Google Meet | Un integrante de Max Startup, moderador; Carlos Mendoza Farfán y Rocío Salazar Ponce |
+| Sesión 2, dueños de mascota | 26/11/2026 | 10:00–11:00 | Google Meet | Un integrante de Max Startup, moderador; Diana Chumpitaz Vera y Stephano Espinoza Cueva |
+| Presentación del informe | 27/11/2026 | 18:00–19:00 | Discord | Los tres integrantes de Max Startup; Joaquin Cuba y Nelson Guerrero |
 
 #### 6.4.2.3. Contenido de auditoría recibida
 
-_Pendiente de completar por el equipo: el informe que entregue el grupo auditor._
+| | |
+|---|---|
+| Carrera | Ingeniería de Software |
+| Curso | Diseño de Experimentos de Ingeniería de Software |
+| NRC | 9086 |
+| Profesores | Todos |
+| Auditor | Max Startup |
+| Clientes | Carlos Mendoza Farfán, Rocío Salazar Ponce, Diana Chumpitaz Vera y Stephano Espinoza Cueva |
+| Sitio o app a evaluar | VetPass: landing page, aplicación web y aplicación móvil |
+
+**Tareas evaluadas.**
+
+1. Entender qué ofrece VetPass e ingresar a la aplicación.
+2. Iniciar sesión en la web.
+3. Encontrar a una mascota por el nombre de su dueña y leer su cartilla.
+4. Registrar una atención con receta.
+5. Dar acceso a un cliente.
+6. Consultar en la app móvil cuándo toca la próxima dosis.
+
+**Tareas no incluidas en esta versión:** pago en línea, facturación, inventario de medicamentos, reportes de la clínica y recuperación de contraseña.
+
+**Escala de severidad.**
+
+| Nivel | Descripción |
+|---|---|
+| 1 | Problema superficial: el usuario lo supera con facilidad o ocurre muy pocas veces. Se corrige si hay tiempo. |
+| 2 | Problema menor: ocurre con más frecuencia o cuesta un poco más superarlo. Prioridad baja para la siguiente versión. |
+| 3 | Problema mayor: ocurre con frecuencia o el usuario no logra resolverlo. Prioridad alta. |
+| 4 | Problema muy grave: impide continuar. Debe corregirse antes del lanzamiento. |
+
+**Tabla resumen.**
+
+| # | Problema | Escala de severidad | Heurística o principio violado |
+|---|---|---|---|
+| 1 | «Dar acceso» no explica qué recibe el cliente | 3 | Usability: Ayuda y documentación |
+| 2 | La cartilla muestra la próxima dosis solo como fecha | 3 | Usability: Correspondencia entre el sistema y el mundo real |
+| 3 | El registro de una atención no ofrece motivos frecuentes | 3 | Usability: Eficiencia y flexibilidad de uso |
+| 4 | El título de la portada no se dirige a la clínica | 2 | Information Architecture: Is it findable? |
+
+**PROBLEMA #1: «Dar acceso» no explica qué recibe el cliente**
+
+**Severidad:** 3
+
+**Heurística violada:** Usability — Ayuda y documentación.
+
+**Problema:** «Dar acceso» no indica qué recibe el cliente ni cómo llega la contraseña temporal. Los participantes esperaban un correo, una contraseña en pantalla o una tarjeta impresa, y ninguna de las tres interpretaciones se puede confirmar antes de pulsar el botón. La acción tampoco explica que la contraseña es temporal ni qué debe hacer el dueño después.
+
+![Problema 1: dar acceso](./img/cap%206/6.4.2-problema-1-dar-acceso.png)
+
+*Figura 6.13. Acción «Dar acceso» sin detalle del resultado, en la versión 1.2.0.*
+
+**Recomendación:** Abrir un diálogo que explique el envío de la contraseña temporal, muestre el correo registrado y permita imprimir una invitación con el código QR de descarga.
+
+**PROBLEMA #2: La cartilla muestra la próxima dosis solo como fecha**
+
+**Severidad:** 3
+
+**Heurística violada:** Usability — Correspondencia entre el sistema y el mundo real.
+
+**Problema:** La cartilla muestra la próxima dosis solo como fecha. Los dueños tuvieron que calcular los días que faltaban y dos confundieron una fecha vencida con la próxima dosis. La vista no ofrece el plazo en días ni separa la dosis próxima de las vencidas.
+
+![Problema 2: próxima dosis](./img/cap%206/6.4.2-problema-2-proxima-dosis.png)
+
+*Figura 6.14. Cartilla con la próxima dosis solo como fecha, en la versión 1.2.0.*
+
+**Recomendación:** Acompañar la fecha con una cuenta regresiva («en 12 días» o «vencida hace 3 días») y separar el estado de las dosis vencidas del de la próxima dosis.
+
+**PROBLEMA #3: El registro de una atención no ofrece motivos frecuentes**
+
+**Severidad:** 3
+
+**Heurística violada:** Usability — Eficiencia y flexibilidad de uso.
+
+**Problema:** El formulario de nueva atención obliga a escribir el motivo, los hallazgos, el diagnóstico y el tratamiento desde cero. El personal tarda más de un minuto en una atención frecuente y repite estructuras que ya conoce. No hay atajos para los motivos más comunes.
+
+![Problema 3: formulario sin plantillas](./img/cap%206/6.4.2-problema-3-plantillas.png)
+
+*Figura 6.15. Formulario de nueva atención sin motivos frecuentes, en la versión 1.2.0.*
+
+**Recomendación:** Ofrecer plantillas de motivos frecuentes que completen el motivo y una estructura editable del diagnóstico y del tratamiento, sin impedir cambiar cualquier campo.
+
+**PROBLEMA #4: El título de la portada no se dirige a la clínica**
+
+**Severidad:** 2
+
+**Heurística violada:** Information Architecture — Is it findable?
+
+**Problema:** El título principal de la portada habla de «la cartilla que no se pierde» y no menciona el tiempo que la clínica deja de perder buscando antecedentes. La sección para clínicas aparece después del pliegue, así que el visitante de ese segmento no encuentra su mensaje en el primer bloque.
+
+![Problema 4: título de la portada](./img/cap%206/6.4.2-problema-4-landing.png)
+
+*Figura 6.16. Portada con el título genérico, sin mensaje para clínicas, en la versión 1.2.0.*
+
+**Recomendación:** Probar un título dirigido a clínicas en la portada, con el beneficio de tiempo como eje y una llamada a «Solicitar una demostración».
 
 #### 6.4.2.4. Resumen de modificaciones para subsanar hallazgos
 
-_Pendiente de completar: cada hallazgo de severidad 3 o 4, el cambio que lo corrige y el pull request que lo implementa._
+Las cuatro observaciones son válidas para la versión 1.2.0 y ya estaban resueltas con el sprint 3. La versión 1.3.0 las incorpora y no deja ningún hallazgo abierto. No hubo hallazgos de severidad 4. La tabla relaciona cada uno con su cambio y su pull request.
+
+| # | Hallazgo | Severidad | Cambio | Pull request |
+|---|---|---|---|---|
+| 1 | «Dar acceso» no explica qué recibe el cliente | 3 | Diálogo con la contraseña temporal y la invitación imprimible con QR; la tarjeta no incluye la contraseña. | [#32](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/32) |
+| 2 | La cartilla muestra la próxima dosis solo como fecha | 3 | Cuenta regresiva «en 12 días» o «vencida hace 3 días» junto a la fecha, en la condición experimental de EXP02. | [#33](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/33) |
+| 3 | El registro de una atención no ofrece motivos frecuentes | 3 | Cinco plantillas editables que completan motivo, diagnóstico y tratamiento. | [#32](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/32) |
+| 4 | El título de la portada no se dirige a la clínica | 2 | Título alternativo para clínicas en la portada, con sorteo en el navegador y medición del clic. | [#34](https://github.com/1ASI0732-2620-9086-DEIS-TF/vetpass/pull/34) |
+
+**Hallazgo 1.** El diálogo «Dar acceso» ahora explica que la contraseña es temporal, muestra el correo registrado y, en la condición experimental de EXP01, ofrece «Imprimir invitación» con el código QR de descarga y el usuario. La tarjeta impresa no lleva la contraseña. El cambio está en la PR #32 y se verificó con una prueba de sistema que crea clientes hasta obtener una condición experimental y comprueba que la tarjeta no contiene la contraseña.
+
+**Hallazgo 2.** La cartilla de la condición experimental de EXP02 muestra los días que faltan o que pasaron desde la próxima dosis, junto a la fecha. La medición se completa con una pregunta única sobre cuándo toca volver, que se registra como `next_dose_answered`. El cambio está en la PR #33.
+
+**Hallazgo 3.** El formulario de nueva atención incorpora cinco plantillas —control anual, vacunación, desparasitación, control de peso y dermatológico— que completan el motivo y una estructura sugerida del diagnóstico y del tratamiento. Cualquier campo se puede editar y se guarda lo escrito. El cambio está en la PR #32.
+
+**Hallazgo 4.** La portada sortea un título dirigido a clínicas en la condición experimental de EXP05 y registra `landing_viewed` y `landing_cta_clicked` con la variante. La PR #34 contiene el cambio y las pruebas de sistema de las dos condiciones.
+
+Los cuatro cambios se publicaron en la versión 1.3.0. Las PR #32 a #34 se fusionaron en `develop` y pasaron el pipeline completo antes del despliegue.
 
 <div style="page-break-after: always;"></div>
 
